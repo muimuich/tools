@@ -119,7 +119,7 @@
   /* 2D fallback */
   .fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#ffe9c4,#ffd9a8);padding:20px;text-align:center}
   .fallback .faces{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  .fallback .face{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;border:3px solid #3a2415;animation:bob 1s ease-in-out infinite}
+  .fallback .face{width:56px;height:82px;border-radius:48% 48% 36% 36%/42% 42% 28% 28%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;border:3px solid #5d3a22;box-shadow:inset 0 -18px 0 rgba(255,243,214,.55),inset 0 14px 0 rgba(43,33,24,.28);animation:bob 1s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
   .main-btn{
@@ -417,98 +417,173 @@ function capsule(r,len,color){
   return g;
 }
 
-/* chibi character: big round head, small body, clear eyes and cheeks */
+/* muimuich peg dolls: carved-wood kokeshi silhouettes, button eyes,
+   stitched mouths, painted hair caps and patterned obi bands.
+   Deliberately elongated and handcrafted, not round-headed chibi figures. */
+function cyl(rt,rb,h,color,x,y,z,seg){
+  var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||24),toonMat(color));
+  m.position.set(x||0,y||0,z||0);return m;
+}
+function flatDisc(r,color,x,y,z,sx,sy){
+  var m=cyl(r,r,0.025,color,x,y,z,24);m.rotation.x=Math.PI/2;m.scale.set(sx||1,sy||1,1);return m;
+}
+function stitch(parent,x,y,z,len,angle,color){
+  var m=box(len||0.055,0.014,0.012,color||0xfff3d6,x,y,z);
+  m.rotation.z=angle||0;parent.add(m);return m;
+}
 function makePerson(p){
   var g=new THREE.Group(),s=p.scale||1;
-  /* legs + shoes */
-  [-0.13,0.13].forEach(function(x){
-    var leg=capsule(0.09,0.22,0x4a4a5a);leg.position.set(x,0.22,0);g.add(leg);
-    g.add(ball(0.11,0x333333,x,0.06,0.07,1,0.55,1.5));
+  var palettes={
+    'じいじ':[0x66785a,0x31456b,0xd9b36c], 'ばあば':[0x9c5a78,0xf3dfc2,0x7d9b76],
+    '伯父':[0x31456b,0xd9a441,0xf3ead8], '叔母':[0xc96f3b,0x2f6f6a,0xf3dfc2],
+    'おばちゃん':[0x7d9b4a,0xe3b23c,0xfff3d6]
+  };
+  var pal=palettes[p.short]||[p.clothes,0xf3dfc2,0xc96f3b];
+  if(p.name.indexOf('しっかり者')>=0)pal=[0x65527a,0xd8d2e8,0x31456b];
+  if(s<=0.8)pal=[p.clothes,0xfff3d6,0xd94f3d];
+  var cloth=pal[0],accent=pal[1],trim=pal[2],wood=0x8a5a33,darkWood=0x5d3a22;
+
+  /* turned-wood base with a dark grain ring; no legs, like a peg doll */
+  g.add(cyl(0.43,0.47,0.1,darkWood,0,0.05,0,28));
+  var grain=new THREE.Mesh(new THREE.TorusGeometry(0.43,0.018,8,36),toonMat(0xc99a63));
+  grain.rotation.x=Math.PI/2;grain.position.y=0.105;g.add(grain);
+
+  /* long tapered body, wider at the hem and narrow at the shoulders */
+  var body=cyl(0.29,0.43,0.98,cloth,0,0.58,0,28);body.scale.z=0.86;g.add(body);
+  /* painted collar V */
+  [-1,1].forEach(function(side){
+    var collar=box(0.045,0.34,0.025,accent,0.1*side,0.93,0.265);
+    collar.rotation.z=0.42*side;g.add(collar);
   });
-  /* body */
-  var body=capsule(0.34,0.42,p.clothes);body.position.y=0.78;body.scale.set(1,1,0.82);g.add(body);
-  if(p.apron){var ap=box(0.46,0.55,0.06,0xfff6e8,0,0.74,0.27);g.add(ap)}
-  if(p.tie){var tie=box(0.11,0.42,0.04,0xc0392b,0,0.86,0.29);tie.rotation.x=0.06;g.add(tie);
-    g.add(box(0.3,0.3,0.04,0xffffff,0,1.02,0.27))}
-  /* arms (pivot at shoulder) */
+  /* obi band: the muimuich mark, with a row of painted dots */
+  var obi=cyl(0.365,0.395,0.19,accent,0,0.55,0,28);obi.scale.z=0.87;g.add(obi);
+  for(var i=-2;i<=2;i++){
+    var dot=flatDisc(0.032,trim,i*0.13,0.55,0.325-Math.abs(i)*0.018);g.add(dot);
+  }
+  /* dashed stitching down the front */
+  [0.86,0.76,0.38,0.28,0.18].forEach(function(y){stitch(g,0,y,0.34-(0.86-y)*0.08,0.07,0,0xfff3d6)});
+  if(p.apron){
+    var apron=box(0.42,0.52,0.035,0xfff6e8,0,0.52,0.31);apron.rotation.x=-0.05;g.add(apron);
+    stitch(g,0,0.72,0.335,0.34,0,0xc96f3b);
+    var pocket=box(0.2,0.15,0.02,0xf3dfc2,0,0.38,0.335);g.add(pocket);
+    stitch(g,0,0.45,0.35,0.18,0,0xc96f3b);
+  }
+  if(p.tie){
+    g.add(box(0.24,0.3,0.025,0xf7f1e3,0,0.9,0.27));
+    var tie=box(0.09,0.42,0.03,0xb23a2e,0,0.78,0.295);tie.rotation.x=0.04;g.add(tie);
+    g.add(flatDisc(0.035,0xd9a441,0,0.58,0.315));
+  }
+  /* small seasonal pin on every doll: a tiny plum blossom */
+  var pin=new THREE.Group();pin.position.set(-0.19,0.86,0.28);g.add(pin);
+  for(var j=0;j<5;j++){var a=j/5*Math.PI*2;pin.add(flatDisc(0.026,0xe8a2b4,Math.cos(a)*0.035,Math.sin(a)*0.035,0))}
+  pin.add(flatDisc(0.018,0xffd166,0,0,0.01));
+
+  /* peg arms: straight wooden dowels with round painted hands */
   function arm(side){
-    var pivot=new THREE.Group();pivot.position.set(0.36*side,1.02,0);
-    var a=capsule(0.1,0.34,p.clothes);a.position.y=-0.24;pivot.add(a);
-    var hand=ball(0.1,p.skin,0,-0.5,0);pivot.add(hand);
-    pivot.rotation.z=-0.35*side;g.add(pivot);return pivot;
+    var pivot=new THREE.Group();pivot.position.set(0.31*side,0.94,0);
+    var sleeve=cyl(0.085,0.11,0.24,cloth,0,-0.1,0,16);pivot.add(sleeve);
+    var dowel=cyl(0.045,0.045,0.34,wood,0,-0.34,0,12);pivot.add(dowel);
+    pivot.add(ball(0.075,p.skin,0,-0.54,0,1,1.15,1));
+    pivot.rotation.z=-0.42*side;g.add(pivot);return pivot;
   }
   var armL=arm(-1),armR=arm(1);
-  /* pochi-bukuro in right hand */
-  var pochi=box(0.2,0.3,0.03,0xffffff,0,-0.62,0.06);pochi.rotation.z=0.15;armR.add(pochi);
-  armR.add(box(0.2,0.08,0.035,0xd92b2b,0,-0.52,0.06));
-  /* head */
-  var head=new THREE.Group();head.position.y=1.62;g.add(head);
-  head.add(ball(0.46,p.skin,0,0,0,1,0.94,0.96));
-  head.add(ball(0.07,p.skin,-0.45,-0.02,0));head.add(ball(0.07,p.skin,0.45,-0.02,0)); /* ears */
-  /* eyes: big, with highlights */
-  [-0.16,0.16].forEach(function(x){
-    head.add(ball(0.078,0x222222,x,0.03,0.43,0.85,1.3,0.5));
-    head.add(ball(0.028,0xffffff,x+0.028,0.08,0.475,1,1,0.5));
+  var pochi=box(0.19,0.29,0.025,0xfffaf0,0,-0.68,0.05);pochi.rotation.z=0.12;armR.add(pochi);
+  armR.add(box(0.19,0.07,0.03,0xc93b2e,0,-0.58,0.05));
+  stitch(armR,0,-0.68,0.07,0.11,0,0xd9a441);
+
+  /* elongated egg-shaped head, painted rather than sculpted cute */
+  var head=new THREE.Group();head.position.y=1.43;g.add(head);
+  head.add(ball(0.34,p.skin,0,0,0,0.92,1.22,0.9));
+  /* button eyes with cream cross-stitching */
+  [-0.115,0.115].forEach(function(x){
+    head.add(flatDisc(0.045,0x2b2118,x,0.08,0.305));
+    stitch(head,x,0.08,0.325,0.045,0.7);stitch(head,x,0.08,0.326,0.045,-0.7);
   });
-  /* brows, nose, mouth, cheeks */
-  [-0.16,0.16].forEach(function(x){
-    var brow=box(0.13,0.028,0.02,p.hair,x,0.19,0.43);brow.rotation.z=(x<0?1:-1)*0.12;head.add(brow);
+  /* straight painted brows, tiny triangular nose, stitched mouth */
+  [-0.115,0.115].forEach(function(x){
+    var brow=box(0.11,0.018,0.015,p.hair,x,0.2,0.3);brow.rotation.z=(x<0?1:-1)*0.08;head.add(brow);
   });
-  head.add(ball(0.035,0xe8a87c,0,-0.06,0.45,1,0.8,0.6));
-  var mouth=new THREE.Mesh(new THREE.TorusGeometry(0.07,0.018,8,16,Math.PI),toonMat(0x8a4a3a));
-  mouth.position.set(0,-0.13,0.43);mouth.rotation.z=Math.PI;head.add(mouth);
-  [-0.28,0.28].forEach(function(x){head.add(ball(0.095,0xf28b8b,x,-0.1,0.38,1,0.65,0.45))});
+  var nose=new THREE.Mesh(new THREE.ConeGeometry(0.035,0.07,3),toonMat(0xd98d5f));
+  nose.position.set(0,-0.02,0.32);nose.rotation.x=Math.PI/2;nose.scale.z=0.45;head.add(nose);
+  [-0.045,0,0.045].forEach(function(x,i){stitch(head,x,-0.16-Math.abs(i-1)*-0.012,0.305,0.04,(i-1)*0.45,0x8a4a3a)});
+  /* spiral-ish painted cheeks: flat rings instead of blush blobs */
+  [-0.2,0.2].forEach(function(x){
+    var cheek=new THREE.Mesh(new THREE.TorusGeometry(0.045,0.012,8,20),toonMat(0xd97b6c));
+    cheek.position.set(x,-0.08,0.29);head.add(cheek);
+    head.add(flatDisc(0.016,0xd97b6c,x,-0.08,0.295));
+  });
   if(p.glasses){
-    [-0.16,0.16].forEach(function(x){
-      var ring=new THREE.Mesh(new THREE.TorusGeometry(0.115,0.016,8,24),toonMat(0x444444));
-      ring.position.set(x,0.03,0.44);head.add(ring);
+    [-0.115,0.115].forEach(function(x){
+      var ring=new THREE.Mesh(new THREE.TorusGeometry(0.085,0.014,8,24),toonMat(0x4a3826));
+      ring.position.set(x,0.08,0.32);head.add(ring);
     });
-    head.add(box(0.1,0.02,0.02,0x444444,0,0.05,0.44));
+    head.add(box(0.07,0.016,0.015,0x4a3826,0,0.1,0.32));
   }
-  /* hair styles */
+  /* painted hair caps and carved accessories */
   var hair=p.hair;
+  function hairCap(y,z,sy){var cap=ball(0.35,hair,0,y,z,0.96,sy||0.78,0.94);head.add(cap);return cap}
   if(p.style==='bald'){
-    head.add(ball(0.47,hair,0,0.24,-0.14,1,0.72,1));
-    [-0.42,0.42].forEach(function(x){head.add(ball(0.14,hair,x,0.12,-0.05,0.6,1,1))});
+    [-0.3,0.3].forEach(function(x){head.add(ball(0.11,hair,x,0.08,-0.03,0.55,1.25,0.8))});
+    head.add(ball(0.2,hair,0,0.34,-0.16,1.15,0.45,0.8));
   }else if(p.style==='bun'){
-    head.add(ball(0.48,hair,0,0.26,-0.1,1,0.72,1));
-    head.add(ball(0.17,hair,0,0.52,-0.12));
+    hairCap(0.24,-0.1,0.72);
+    head.add(ball(0.13,hair,0,0.5,-0.1,1,0.9,1));
+    var kanzashi=cyl(0.014,0.014,0.34,0xd9a441,0.1,0.52,-0.08,8);
+    kanzashi.rotation.z=1.15;head.add(kanzashi);
+    head.add(ball(0.04,0xe8a2b4,0.24,0.58,-0.08));
   }else if(p.style==='long'){
-    head.add(ball(0.49,hair,0,0.24,-0.12,1,0.8,1));
-    [-0.44,0.44].forEach(function(x){var lock=capsule(0.13,0.5,hair);lock.position.set(x,-0.3,-0.02);head.add(lock)});
-  }else if(p.style==='perm'){
-    for(var i=0;i<9;i++){var a=i/9*Math.PI*2;
-      head.add(ball(0.17,hair,Math.cos(a)*0.36,0.3+Math.sin(a)*0.14,-0.05+Math.sin(a)*0.2))}
-    head.add(ball(0.4,hair,0,0.34,-0.08,1,0.7,1));
-  }else if(p.style==='cap'){
-    head.add(ball(0.48,hair,0,0.28,-0.1,1,0.68,1));
-    var cap=ball(0.47,0xe5342b,0,0.26,-0.02,1,0.62,1);head.add(cap);
-    head.add(ball(0.3,0xe5342b,0,0.22,0.42,1.15,0.16,0.8));
-  }else if(p.style==='ribbon'){
-    head.add(ball(0.48,hair,0,0.26,-0.1,1,0.72,1));
-    [-0.44,0.44].forEach(function(x){var lock=capsule(0.12,0.42,hair);lock.position.set(x,-0.26,0);head.add(lock)});
-    [-1,1].forEach(function(side){
-      var bow=ball(0.13,0xd92b2b,0.16*side,0.5,0.12,1.3,0.7,0.5);bow.rotation.z=0.5*side;head.add(bow);
+    hairCap(0.22,-0.1,0.8);
+    [-0.31,0.31].forEach(function(x){
+      var panel=box(0.11,0.62,0.16,hair,x,-0.18,-0.03);panel.rotation.z=(x<0?1:-1)*0.04;head.add(panel);
     });
-    head.add(ball(0.07,0xffd166,0,0.5,0.16));
-  }else{ /* short */
-    head.add(ball(0.48,hair,0,0.27,-0.1,1,0.7,1));
+  }else if(p.style==='perm'){
+    for(var k=0;k<11;k++){var aa=k/11*Math.PI*2;
+      head.add(ball(0.105,hair,Math.cos(aa)*0.27,0.3+Math.sin(aa)*0.1,-0.04+Math.sin(aa)*0.16,1,0.85,1))}
+    hairCap(0.3,-0.1,0.62);
+  }else if(p.style==='cap'){
+    hairCap(0.26,-0.08,0.62);
+    var capTop=cyl(0.3,0.34,0.14,0xc93b2e,0,0.38,-0.02,24);capTop.scale.z=0.9;head.add(capTop);
+    var brim=box(0.42,0.035,0.24,0xc93b2e,0,0.32,0.34);brim.rotation.x=0.08;head.add(brim);
+    head.add(flatDisc(0.045,0xfff3d6,0,0.39,0.3));
+  }else if(p.style==='ribbon'){
+    hairCap(0.24,-0.09,0.74);
+    [-0.3,0.3].forEach(function(x){head.add(box(0.1,0.44,0.14,hair,x,-0.12,-0.02))});
+    [-1,1].forEach(function(side){
+      var bow=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.24,4),toonMat(0xc93b2e));
+      bow.position.set(0.15*side,0.46,0.1);bow.rotation.z=side*1.35;bow.scale.z=0.45;head.add(bow);
+    });
+    head.add(ball(0.045,0xffd166,0,0.46,0.13));
+  }else{
+    hairCap(0.25,-0.09,0.7);
+    for(var m=0;m<5;m++)head.add(ball(0.075,hair,-0.2+m*0.1,0.34,0.16-Math.abs(m-2)*0.035,1,0.7,0.7));
   }
   g.scale.setScalar(s);
   g.userData={armL:armL,armR:armR,head:head,baseY:0,phase:Math.random()*6.28};
   return g;
 }
 function makeCat(){
-  var g=new THREE.Group(),fur=0xf2a65a;
-  var body=ball(0.34,fur,0,0.3,0,1.25,0.8,0.9);g.add(body);
-  var head=ball(0.26,fur,0.42,0.48,0);g.add(head);
-  [-0.14,0.14].forEach(function(z){
-    var ear=new THREE.Mesh(new THREE.ConeGeometry(0.09,0.18,4),toonMat(fur));
-    ear.position.set(0.42,0.74,z);g.add(ear);
-    g.add(ball(0.035,0x222222,0.64,0.52,z*0.55));
+  /* carved wooden cat with painted stripes and a gold bell */
+  var g=new THREE.Group(),fur=0xd98d4a,cream=0xfff1d6;
+  g.add(cyl(0.34,0.4,0.08,0x5d3a22,0,0.04,0,24));
+  var body=ball(0.32,fur,0,0.34,0,1.05,1.05,0.88);g.add(body);
+  g.add(ball(0.2,cream,0,0.3,0.2,0.85,1.05,0.55));
+  var head=ball(0.27,fur,0,0.78,0.02,1,0.92,0.9);g.add(head);
+  [-0.15,0.15].forEach(function(x){
+    var ear=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.22,4),toonMat(fur));
+    ear.position.set(x,1.02,0);ear.rotation.y=Math.PI/4;g.add(ear);
+    var inner=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.12,4),toonMat(0xe8a2b4));
+    inner.position.set(x,1.0,0.07);inner.rotation.y=Math.PI/4;g.add(inner);
+    g.add(flatDisc(0.035,0x2b2118,x*0.62,0.82,0.25));
+    stitch(g,x*0.62,0.82,0.27,0.035,0.7);stitch(g,x*0.62,0.82,0.271,0.035,-0.7);
+    [-0.04,0.03].forEach(function(dy){stitch(g,x*1.55,0.72+dy,0.24,0.13,x<0?0.12:-0.12,0x8a5a33)});
   });
-  g.add(ball(0.1,0xffffff,0.6,0.4,0,0.7,0.7,1));
-  var tail=capsule(0.05,0.4,fur);tail.position.set(-0.45,0.45,0);tail.rotation.z=0.9;g.add(tail);
+  g.add(flatDisc(0.03,0xc96f5a,0,0.72,0.27,1.2,0.7));
+  [-0.18,0,0.18].forEach(function(x){stitch(g,x,0.52,0.29,0.09,0,0x8a5a33)});
+  var collar=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.035,8,24),toonMat(0xc93b2e));
+  collar.position.set(0,0.58,0.08);collar.rotation.x=1.15;g.add(collar);
+  g.add(ball(0.065,0xffd166,0,0.46,0.3));
+  var tail=capsule(0.045,0.42,fur);tail.position.set(-0.36,0.42,-0.05);tail.rotation.z=0.75;g.add(tail);
+  [-0.12,0.12].forEach(function(x){g.add(ball(0.09,cream,x,0.12,0.24,1,0.6,1.35))});
   g.userData={tail:tail,phase:0};
   return g;
 }
