@@ -24,7 +24,12 @@ h1{
   font-size:29px;letter-spacing:.06em;font-weight:800;
 }
 .lead{margin-top:10px;font-size:14px;line-height:1.9;color:#6b6252}
-.tools{margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.list-head{
+  margin-top:34px;padding:0 4px;display:flex;align-items:baseline;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;color:#6b6252;
+}
+.list-head .count{font-weight:400;letter-spacing:0;color:#9a8f7a}
+.tools{margin-top:14px;display:flex;flex-direction:column;gap:14px}
 .tool{
   display:flex;align-items:center;gap:16px;padding:20px 18px;border-radius:16px;
   text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;
@@ -33,6 +38,14 @@ h1{
 .tool:hover{transform:translateY(-2px)}
 .tool:focus-visible{outline:3px solid #b98a2f;outline-offset:3px}
 .tool-body{flex:1;min-width:0}
+.tool-meta{
+  display:flex;align-items:center;gap:8px;margin-bottom:5px;
+  font-size:11px;letter-spacing:.06em;opacity:.62;font-variant-numeric:tabular-nums;
+}
+.tool-meta .new{
+  padding:1px 7px;border:1px solid currentColor;border-radius:999px;
+  font-size:10px;font-weight:700;letter-spacing:.12em;line-height:1.6;
+}
 .tool-name{display:block;font-size:19px;font-weight:800;letter-spacing:.04em}
 .tool-desc{display:block;margin-top:5px;font-size:13px;line-height:1.7}
 .tool .arrow{flex:none;font-size:20px;opacity:.55}
@@ -89,39 +102,44 @@ footer a{color:#8a7f6d}
 <main class="wrap">
   <header>
     <h1>むいの道具置き場</h1>
-    <p class="lead">趣味で作った、小さなWebツールの置き場です。<br>年末年始に遊べるものを置いています。気になったものからどうぞ。</p>
+    <p class="lead">趣味で作った、小さなWebツールの置き場です。<br>年末年始に遊べるものを、新しい順に並べています。</p>
   </header>
 
+  <h2 class="list-head">作ったもの<span class="count">4つ</span></h2>
   <nav class="tools">
-    <a class="tool omikuji" href="omikuji.html">
-      <span class="mark omikuji" aria-hidden="true">籤</span>
+    <a class="tool otoshidama" href="otoshidama.html">
+      <span class="mark otoshidama" aria-hidden="true">福</span>
       <span class="tool-body">
-        <span class="tool-name">おみくじガチャ</span>
-        <span class="tool-desc">初詣に行けなくても引けます。願望・仕事・金運・恋愛など項目別。大吉が出るまで何度でも。</span>
-      </span>
-      <span class="arrow" aria-hidden="true">›</span>
-    </a>
-    <a class="tool joya" href="joya.html">
-      <span class="mark joya" aria-hidden="true">鐘</span>
-      <span class="tool-body">
-        <span class="tool-name">除夜の鐘108回</span>
-        <span class="tool-desc">鐘を108回鳴らして、煩悩をひとつずつ消していきます。タイミングよく叩くと良い音がします。</span>
+        <span class="tool-meta"><span>No.04</span><span>2026.12.31</span><span class="new">NEW</span></span>
+        <span class="tool-name">お年玉ガチャ</span>
+        <span class="tool-desc">引っ張って開けると金額が出ます。</span>
       </span>
       <span class="arrow" aria-hidden="true">›</span>
     </a>
     <a class="tool hatsuyume" href="hatsuyume.html">
       <span class="mark hatsuyume" aria-hidden="true"><span>夢</span></span>
       <span class="tool-body">
+        <span class="tool-meta"><span>No.03</span><span>2026.12.31</span><span class="new">NEW</span></span>
         <span class="tool-name">初夢メーカー</span>
-        <span class="tool-desc">スロットを自分で止めて、今年の初夢を作ります。一富士・二鷹・三茄子が出たら大当たり。</span>
+        <span class="tool-desc">スロットを止めて初夢を作ります。</span>
       </span>
       <span class="arrow" aria-hidden="true">›</span>
     </a>
-    <a class="tool otoshidama" href="otoshidama.html">
-      <span class="mark otoshidama" aria-hidden="true">福</span>
+    <a class="tool joya" href="joya.html">
+      <span class="mark joya" aria-hidden="true">鐘</span>
       <span class="tool-body">
-        <span class="tool-name">お年玉ガチャ</span>
-        <span class="tool-desc">ぽち袋を引っ張って開けると金額が出ます。たまに大金が入っています。</span>
+        <span class="tool-meta"><span>No.02</span><span>2026.12.31</span><span class="new">NEW</span></span>
+        <span class="tool-name">除夜の鐘108回</span>
+        <span class="tool-desc">鐘を108回鳴らして煩悩を消します。</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="tool omikuji" href="omikuji.html">
+      <span class="mark omikuji" aria-hidden="true">籤</span>
+      <span class="tool-body">
+        <span class="tool-meta"><span>No.01</span><span>2026.12.31</span></span>
+        <span class="tool-name">おみくじガチャ</span>
+        <span class="tool-desc">籤を引いて、項目ごとの運勢を見ます。</span>
       </span>
       <span class="arrow" aria-hidden="true">›</span>
     </a>
@@ -129,6 +147,7 @@ footer a{color:#8a7f6d}
 
   <footer>
     <p>作ったものは、たまに増えます。</p>
+    <p>配信や紹介で使ってもらえたら、うれしいです。</p>
     <p><a href="https://x.com/muimuich_" target="_blank" rel="noopener">@muimuich_</a></p>
   </footer>
 </main>

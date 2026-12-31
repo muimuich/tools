@@ -3,203 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027年おみくじガチャ｜初詣に行けなくても引ける</title>
-<meta name="description" content="初詣に行けなくても、ここでおみくじが引けます。2027年の運勢と、願望・仕事・金運・恋愛など項目別の占い付き。何度でも引けます。">
-<meta property="og:title" content="2027年おみくじガチャ">
-<meta property="og:description" content="初詣に行けなくても引けるおみくじ。大吉が出るまでどうぞ。">
+<title>大吉が出るまで引ける2027年おみくじ｜引き直しOK</title>
+<meta name="description" content="1タップで引ける2027年のおみくじ。凶でも引き直しOK。大吉が出るまでどうぞ。結果はそのままシェアできます。">
+<meta property="og:title" content="大吉が出るまで引ける2027年おみくじ">
+<meta property="og:description" content="1タップで引けるおみくじ。凶でも引き直しOK。">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <style>
 :root{
   --paper:#FAF5EA; --ink:#2E2118; --muted:#7A6A58;
   --shu:#BC3B2A; --shu-dark:#9C2B1E; --gold:#A97E2F; --line:#DCC9A8;
-  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
-  --space-6:24px; --space-8:32px;
   --font-serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
   --font-sans:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
-  font-family:var(--font-sans); color:var(--ink);
+  font-family:var(--font-sans); color:var(--ink); overflow-x:hidden;
   background:
     radial-gradient(600px 300px at 50% -80px, rgba(188,59,42,.10), transparent 70%),
     var(--paper);
   min-height:100svh;
 }
-.wrap{max-width:480px;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-8)}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 32px}
 .back{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.06em}
-.back:hover{color:var(--ink)}
 header{text-align:center}
-.kicker{font-family:var(--font-serif);font-size:13px;letter-spacing:.35em;color:var(--shu);margin-bottom:var(--space-2)}
-h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.06em;line-height:1.25}
-.lead{margin-top:var(--space-2);font-size:14px;color:var(--muted);line-height:1.7}
+.deadline{
+  display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--line);
+  border-radius:999px;background:#FFFDF6;font-size:13px;color:var(--shu-dark);letter-spacing:.04em;
+}
+.deadline b{font-size:15px}
+h1{font-family:var(--font-serif);font-size:31px;font-weight:700;letter-spacing:.04em;line-height:1.35;margin-top:12px}
+h1 .accent{color:var(--shu)}
+.lead{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.7}
+
+/* collection */
+.collection{margin:14px auto 0;max-width:360px;text-align:center}
+.collection .col-head{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.collection .col-head b{color:var(--ink)}
+.chips{display:flex;justify-content:center;gap:6px;margin-top:7px;flex-wrap:wrap}
+.chip{
+  font-family:var(--font-serif);font-size:13px;font-weight:700;letter-spacing:.08em;
+  padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+  color:#C4B294;background:transparent;
+}
+.chip.got{color:#FFF8EA;background:var(--shu);border-color:var(--shu)}
+.chip.got.kyo{background:#4A4238;border-color:#4A4238}
 
 /* torii */
-.torii{position:relative;width:280px;height:150px;margin:var(--space-4) auto 0}
-.torii .kasagi{
-  position:absolute;top:0;left:0;right:0;height:16px;background:var(--shu);
-  border-radius:8px 8px 4px 4px;
-  box-shadow:0 3px 0 var(--shu-dark);
-}
-.torii .kasagi::before,.torii .kasagi::after{
-  content:"";position:absolute;top:-7px;width:34px;height:10px;background:var(--shu);
-  border-radius:6px 6px 0 0;
-}
+.torii{position:relative;width:240px;height:128px;margin:14px auto 0}
+.torii .kasagi{position:absolute;top:0;left:0;right:0;height:14px;background:var(--shu);border-radius:8px 8px 4px 4px;box-shadow:0 3px 0 var(--shu-dark)}
+.torii .kasagi::before,.torii .kasagi::after{content:"";position:absolute;top:-6px;width:30px;height:9px;background:var(--shu);border-radius:6px 6px 0 0}
 .torii .kasagi::before{left:-4px;transform:rotate(-7deg)}
 .torii .kasagi::after{right:-4px;transform:rotate(7deg)}
-.torii .shimaki{position:absolute;top:20px;left:16px;right:16px;height:10px;background:var(--shu-dark);border-radius:3px}
-.torii .nuki{position:absolute;top:58px;left:30px;right:30px;height:9px;background:var(--shu);border-radius:3px}
-.torii .pillar{
-  position:absolute;top:16px;width:17px;height:134px;background:var(--shu);
-  border-radius:4px 4px 0 0;
-}
-.torii .pillar.left{left:44px;transform:rotate(1.2deg)}
-.torii .pillar.right{right:44px;transform:rotate(-1.2deg)}
+.torii .shimaki{position:absolute;top:17px;left:14px;right:14px;height:9px;background:var(--shu-dark);border-radius:3px}
+.torii .nuki{position:absolute;top:50px;left:26px;right:26px;height:8px;background:var(--shu);border-radius:3px}
+.torii .pillar{position:absolute;top:14px;width:15px;height:114px;background:var(--shu);border-radius:4px 4px 0 0}
+.torii .pillar.left{left:38px;transform:rotate(1.2deg)}
+.torii .pillar.right{right:38px;transform:rotate(-1.2deg)}
 .torii .gaku{
-  position:absolute;top:30px;left:50%;transform:translateX(-50%);
-  writing-mode:vertical-rl;font-family:var(--font-serif);font-size:12px;letter-spacing:.3em;
-  color:#F7E8C8;background:var(--shu-dark);padding:6px 3px;border-radius:2px;z-index:2;
+  position:absolute;top:26px;left:50%;transform:translateX(-50%);
+  writing-mode:vertical-rl;font-family:var(--font-serif);font-size:11px;letter-spacing:.3em;
+  color:#F7E8C8;background:var(--shu-dark);padding:5px 3px;border-radius:2px;z-index:2;
 }
-/* bell + rope */
-.bell-wrap{position:absolute;top:67px;left:50%;transform:translateX(-50%);transform-origin:top center;z-index:3;text-align:center}
-.bell-wrap .rope{width:5px;height:34px;margin:0 auto;background:repeating-linear-gradient(180deg,#C9A227 0 5px,#A97E2F 5px 10px);border-radius:2px}
-.bell-wrap .bell{
-  width:30px;height:26px;margin:-2px auto 0;
-  background:radial-gradient(circle at 38% 30%,#E8C96A,#B8934F 70%);
-  border-radius:50% 50% 46% 46%;box-shadow:inset 0 -4px 6px rgba(90,60,10,.45),0 2px 5px rgba(90,60,10,.3);
-}
-.bell-wrap .tassel{width:14px;height:20px;margin:1px auto 0;background:repeating-linear-gradient(90deg,var(--shu) 0 3px,var(--shu-dark) 3px 6px);border-radius:0 0 6px 6px}
+.bell-wrap{position:absolute;top:58px;left:50%;transform:translateX(-50%);transform-origin:top center;z-index:3;text-align:center}
+.bell-wrap .rope{width:5px;height:28px;margin:0 auto;background:repeating-linear-gradient(180deg,#C9A227 0 5px,#A97E2F 5px 10px);border-radius:2px}
+.bell-wrap .bell{width:27px;height:23px;margin:-2px auto 0;background:radial-gradient(circle at 38% 30%,#E8C96A,#B8934F 70%);border-radius:50% 50% 46% 46%;box-shadow:inset 0 -4px 6px rgba(90,60,10,.45),0 2px 5px rgba(90,60,10,.3)}
+.bell-wrap .tassel{width:13px;height:17px;margin:1px auto 0;background:repeating-linear-gradient(90deg,var(--shu) 0 3px,var(--shu-dark) 3px 6px);border-radius:0 0 6px 6px}
 .bell-wrap.ringing{animation:ring 1s ease-in-out}
 @keyframes ring{0%,100%{transform:translateX(-50%) rotate(0)}20%{transform:translateX(-50%) rotate(9deg)}45%{transform:translateX(-50%) rotate(-8deg)}70%{transform:translateX(-50%) rotate(5deg)}}
-.ritual{
-  text-align:center;font-family:var(--font-serif);font-size:14px;letter-spacing:.14em;
-  color:var(--muted);margin-top:var(--space-3);min-height:1.6em;
-}
+.ritual{text-align:center;font-family:var(--font-serif);font-size:13px;letter-spacing:.14em;color:var(--muted);margin-top:8px;min-height:1.5em}
+body.has-result .torii,body.has-result .lead{display:none}
 
 /* stage */
-.stage{position:relative;display:flex;flex-direction:column;align-items:center;padding:var(--space-4) 0 var(--space-2)}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;padding:12px 0 4px}
 .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
 .confetti i{position:absolute;top:-12px;width:8px;height:12px;opacity:0}
 .confetti.go i{animation:fall 1.6s ease-in forwards}
 @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(520px) rotate(540deg)}}
-
-/* omikuji box */
-.box-wrap{position:relative;width:150px;height:230px;margin-top:34px}
+.box-wrap{position:relative;width:150px;height:220px;margin-top:30px}
 .stick{
-  position:absolute;left:50%;top:6px;width:16px;height:120px;margin-left:-8px;
-  background:linear-gradient(180deg,#E8CF9E,#D9B878);
-  border:1px solid #B8934F;border-radius:3px 3px 0 0;
-  transform:translateY(46px);z-index:1;
-  display:flex;align-items:flex-start;justify-content:center;padding-top:8px;
+  position:absolute;left:50%;top:6px;width:16px;height:115px;margin-left:-8px;
+  background:linear-gradient(180deg,#E8CF9E,#D9B878);border:1px solid #B8934F;border-radius:3px 3px 0 0;
+  transform:translateY(44px);z-index:1;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;
 }
 .stick i{writing-mode:vertical-rl;font-style:normal;font-family:var(--font-serif);font-size:11px;letter-spacing:.2em;color:var(--shu-dark)}
 .box{
-  position:absolute;left:50%;bottom:0;width:132px;height:172px;margin-left:-66px;z-index:2;
+  position:absolute;left:50%;bottom:0;width:132px;height:166px;margin-left:-66px;z-index:2;
   background:linear-gradient(90deg,#8E2718 0%,var(--shu) 18%,#CE4A36 50%,var(--shu) 82%,#8E2718 100%);
-  border-radius:10px 10px 14px 14px;
-  box-shadow:0 14px 28px rgba(90,40,20,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  border-radius:10px 10px 14px 14px;box-shadow:0 14px 28px rgba(90,40,20,.28), inset 0 1px 0 rgba(255,255,255,.25);
   display:flex;align-items:center;justify-content:center;
 }
-.box::before{
-  content:"";position:absolute;top:-14px;left:8px;right:8px;height:22px;
-  background:linear-gradient(90deg,#7C2113,var(--shu-dark) 50%,#7C2113);
-  border-radius:50%;box-shadow:inset 0 3px 6px rgba(0,0,0,.45);
-}
-.box .box-label{
-  writing-mode:vertical-rl;font-family:var(--font-serif);color:#F7E8C8;
-  font-size:26px;font-weight:700;letter-spacing:.45em;padding-left:.45em;
-  text-shadow:0 1px 2px rgba(0,0,0,.35);
-}
+.box::before{content:"";position:absolute;top:-14px;left:8px;right:8px;height:22px;background:linear-gradient(90deg,#7C2113,var(--shu-dark) 50%,#7C2113);border-radius:50%;box-shadow:inset 0 3px 6px rgba(0,0,0,.45)}
+.box .box-label{writing-mode:vertical-rl;font-family:var(--font-serif);color:#F7E8C8;font-size:26px;font-weight:700;letter-spacing:.45em;padding-left:.45em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .box-wrap.shaking{animation:shake .09s ease-in-out 9 alternate}
 @keyframes shake{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 .box-wrap.shaking .stick{animation:stick-rise .85s ease forwards}
-@keyframes stick-rise{0%{transform:translateY(46px)}55%{transform:translateY(52px)}100%{transform:translateY(-38px)}}
-.shadow-ellipse{width:150px;height:18px;margin-top:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,50,20,.28),transparent)}
+@keyframes stick-rise{0%{transform:translateY(44px)}55%{transform:translateY(50px)}100%{transform:translateY(-36px)}}
+.shadow-ellipse{width:150px;height:18px;margin-top:8px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,50,20,.28),transparent)}
 
-/* result slip: long paper like a real omikuji */
+/* result slip */
 .slip{
-  display:none;width:100%;max-width:330px;background:#FFFDF6;
+  display:none;width:100%;max-width:358px;background:#FFFDF6;
   border:1px solid var(--line);border-radius:3px;
   box-shadow:0 12px 32px rgba(90,60,20,.16);
-  padding:var(--space-6) var(--space-6) var(--space-4);text-align:center;position:relative;
+  padding:22px 22px 16px;text-align:center;position:relative;
 }
 .slip::before{content:"";position:absolute;inset:7px;border:1px solid #EADFC4;pointer-events:none}
 .slip.show{display:block;animation:unfold .6s cubic-bezier(.2,1.3,.4,1)}
 @keyframes unfold{from{opacity:0;transform:translateY(22px) scaleY(.55);transform-origin:top}to{opacity:1;transform:none}}
-.slip-head{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--font-serif);font-size:12px;letter-spacing:.25em;color:var(--muted)}
+.slip-head{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--font-serif);font-size:12px;letter-spacing:.22em;color:var(--muted)}
 .slip-head .no{color:var(--shu)}
-.fortune{
-  font-family:var(--font-serif);font-size:72px;font-weight:700;line-height:1.2;
-  letter-spacing:.1em;padding-left:.1em;margin:var(--space-3) 0 var(--space-2);color:var(--ink);
-}
+.fortune{font-family:var(--font-serif);font-size:68px;font-weight:700;line-height:1.15;letter-spacing:.1em;padding-left:.1em;margin:8px 0 2px}
 .fortune.daiki{color:var(--shu)}
 .fortune.kyo{color:#4A4238}
-.fortune-title{
-  font-family:var(--font-serif);font-size:15px;font-weight:700;letter-spacing:.08em;
-  color:var(--shu-dark);margin-bottom:var(--space-3);
+.title-badge{
+  display:inline-block;font-family:var(--font-serif);font-size:15px;font-weight:700;letter-spacing:.06em;
+  color:var(--shu-dark);border:1.5px solid var(--shu);border-radius:999px;padding:4px 16px;margin:4px 0 10px;
 }
-.waka{
-  font-family:var(--font-serif);font-size:15px;line-height:2.1;letter-spacing:.06em;
-  padding:var(--space-3) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+.score-row{display:flex;align-items:center;gap:10px;justify-content:center}
+.score-num{font-family:var(--font-serif);font-size:15px;color:var(--muted);white-space:nowrap}
+.score-num b{font-size:30px;color:var(--ink);line-height:1}
+.score-bar{flex:1;max-width:170px;height:9px;border-radius:999px;background:#EFE3C8;overflow:hidden}
+.score-bar i{display:block;height:100%;border-radius:999px;background:var(--shu);transition:width .7s ease}
+.fortune-msg{font-family:var(--font-serif);font-size:15px;line-height:1.75;margin:10px 0 2px}
+.stats{
+  margin-top:10px;padding:9px 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-size:13px;color:var(--muted);line-height:1.7;
 }
-.waka .yomi{display:block;font-size:11px;color:var(--muted);letter-spacing:.2em;margin-top:2px}
-.fortune-msg{font-family:var(--font-serif);font-size:14px;line-height:1.9;margin:var(--space-3) 0;text-align:left}
-.cats{border-top:1px solid var(--line);text-align:left}
-.cat-row{display:flex;gap:12px;padding:8px 2px;border-bottom:1px solid #EFE3C8;font-size:13px;line-height:1.6}
-.cat-row dt{flex:none;width:3.2em;font-family:var(--font-serif);font-weight:700;letter-spacing:.15em;color:var(--shu-dark)}
+.stats b{color:var(--ink);font-size:16px}
+.life{margin-top:10px;text-align:left}
+.life h3{font-family:var(--font-serif);font-size:12px;letter-spacing:.25em;color:var(--muted);text-align:center;margin-bottom:4px}
+.life-row{display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px dashed #EFE3C8;font-size:13px}
+.life-row .life-name{flex:1;line-height:1.45}
+.life-row .life-pct{font-family:var(--font-serif);font-weight:700;font-size:18px;color:var(--shu-dark);white-space:nowrap}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:10px;text-align:left}
+.cat-row{display:flex;gap:7px;padding:5px 0;border-bottom:1px solid #F3EAD2;font-size:12px;line-height:1.5}
+.cat-row dt{flex:none;font-family:var(--font-serif);font-weight:700;letter-spacing:.1em;color:var(--shu-dark)}
 .cat-row dd{flex:1}
-.lucky{display:flex;justify-content:space-between;gap:12px;margin-top:var(--space-3);font-size:13px;color:var(--muted);text-align:left}
+.lucky{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;color:var(--muted);text-align:left}
 .lucky b{color:var(--ink);display:inline-flex;align-items:center;gap:6px}
 .color-dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.18);flex:none}
-.slip-foot{margin-top:var(--space-4);font-family:var(--font-serif);font-size:11px;letter-spacing:.3em;color:var(--muted)}
+.slip-foot{margin-top:12px;font-family:var(--font-serif);font-size:11px;letter-spacing:.3em;color:var(--muted)}
 
-/* actions */
-.actions{display:flex;flex-direction:column;align-items:center;gap:var(--space-3);margin-top:var(--space-4)}
+/* actions: もう1回(最大) → X → 保存 → 次のツール */
+.actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
 .btn-draw{
-  font-family:var(--font-serif);font-size:20px;font-weight:700;letter-spacing:.25em;
+  font-family:var(--font-serif);font-size:21px;font-weight:700;letter-spacing:.22em;
   color:#FFF8EA;background:var(--shu);border:none;border-radius:999px;
-  padding:16px 52px 16px calc(52px + .25em);
+  width:100%;max-width:358px;padding:17px 20px 17px calc(20px + .22em);
   cursor:pointer;box-shadow:0 8px 20px rgba(188,59,42,.35);
   transition:transform .15s ease,background .15s ease;
 }
 .btn-draw:hover{background:var(--shu-dark);transform:translateY(-2px)}
-.btn-draw:active{transform:translateY(0)}
 .btn-draw:disabled{opacity:.55;cursor:default;transform:none}
-.sub-actions{display:none;gap:var(--space-3);flex-wrap:wrap;justify-content:center}
+.sub-actions{display:none;flex-direction:column;gap:10px;width:100%;max-width:358px}
 .sub-actions.show{display:flex}
 .btn-sub{
-  font-size:14px;font-weight:700;border-radius:999px;padding:12px 22px;cursor:pointer;
+  font-size:15px;font-weight:700;border-radius:999px;padding:13px 22px;cursor:pointer;text-align:center;
   border:1px solid var(--ink);background:var(--ink);color:#FFF8EA;text-decoration:none;
-  display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease;
+  transition:transform .15s ease;font-family:var(--font-sans);
 }
 .btn-sub:hover{transform:translateY(-2px)}
 .btn-sub.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.count{font-size:13px;color:var(--muted);letter-spacing:.08em;min-height:1em}
-.count b{color:var(--ink);font-size:15px}
+.btn-sub.next{background:#FFFDF6;color:var(--shu-dark);border-color:var(--line)}
+.count{font-size:13px;color:var(--muted);letter-spacing:.05em;min-height:1em;text-align:center}
+.count b{color:var(--ink)}
 
-/* next tools */
-.next-tools{display:none;width:100%;max-width:360px;margin:var(--space-8) auto 0;text-align:left}
+/* next tools list */
+.next-tools{display:none;width:100%;max-width:358px;margin:26px auto 0;text-align:left}
 .next-tools.show{display:block}
-.next-tools h2{
-  font-family:var(--font-serif);font-size:14px;font-weight:700;letter-spacing:.25em;
-  color:var(--muted);margin-bottom:var(--space-2);
-}
-.next-link{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 4px;border-top:1px solid var(--line);
-  color:var(--ink);text-decoration:none;
-}
+.next-tools h2{font-family:var(--font-serif);font-size:14px;font-weight:700;letter-spacing:.25em;color:var(--muted);margin-bottom:8px}
+.next-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .next-link:last-child{border-bottom:1px solid var(--line)}
-.next-link .next-name{font-family:var(--font-serif);font-size:16px;font-weight:700;letter-spacing:.04em}
-.next-link .next-desc{display:block;font-family:var(--font-sans);font-size:12px;font-weight:400;color:var(--muted);margin-top:2px;letter-spacing:0}
+.next-link .next-name{font-family:var(--font-serif);font-size:16px;font-weight:700}
+.next-link .next-desc{display:block;font-family:var(--font-sans);font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
 .next-link .next-arrow{flex:none;color:var(--shu);font-size:18px;line-height:1}
-.next-link:hover .next-name{color:var(--shu-dark)}
-.note{margin-top:var(--space-6);text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+.note{margin-top:24px;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
 
-/* AdMax */
+/* AdMax: 結果の下にだけ出す */
 .ad-slot{margin:0 auto;text-align:center;max-width:100%}
-.ad-slot:has(.ad-frame > :not(script)){margin:28px auto 8px}
+.ad-slot:has(.ad-frame > :not(script)){margin:26px auto 4px}
 .ad-slot .ad-label{display:none;font-size:11px;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
 .ad-slot:has(.ad-frame > :not(script)) .ad-label{display:block}
 .ad-slot .ad-frame{display:flex;justify-content:center;max-width:100%;overflow:hidden}
@@ -207,10 +191,11 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
 
 @media (prefers-reduced-motion: reduce){
   .box-wrap.shaking,.box-wrap.shaking .stick,.slip.show,.confetti.go i,.bell-wrap.ringing{animation:none}
+  .score-bar i{transition:none}
 }
 @media (max-width:380px){
-  h1{font-size:29px}.fortune{font-size:60px}
-  .torii{width:240px}
+  h1{font-size:27px}.fortune{font-size:58px}
+  .slip{padding:20px 16px 14px}
 }
 </style>
 </head>
@@ -218,9 +203,13 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
 <main class="wrap">
   <a class="back" href="index.html">← 一覧へ</a>
   <header>
-    <p class="kicker">二〇二七年</p>
-    <h1>おみくじガチャ</h1>
-    <p class="lead">初詣に行けなくても、ここで引けます。<br>鈴を鳴らして、手を合わせてからどうぞ。</p>
+    <p class="deadline" id="deadline"></p>
+    <h1><span class="accent">大吉</span>が出るまで引ける<br>2027年おみくじ</h1>
+    <p class="lead">1タップで引けます。凶でも引き直しOK。<br>結果はそのままシェアできます。</p>
+    <div class="collection" id="collection">
+      <p class="col-head" id="col-head">引いた運勢 <b>0/6種</b></p>
+      <div class="chips" id="chips"></div>
+    </div>
     <div class="torii" aria-hidden="true">
       <div class="kasagi"></div>
       <div class="shimaki"></div>
@@ -251,9 +240,17 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     <article class="slip" id="slip">
       <p class="slip-head"><span class="no" id="slip-no">第一番</span><span>二〇二七年 運勢</span></p>
       <p class="fortune" id="fortune">大吉</p>
-      <p class="fortune-title" id="fortune-title"></p>
-      <p class="waka"><span id="waka"></span><span class="yomi" id="waka-yomi"></span></p>
+      <p><span class="title-badge" id="title-badge"></span></p>
+      <div class="score-row">
+        <span class="score-num">運勢スコア <b id="score">0</b>/100</span>
+        <span class="score-bar"><i id="score-bar" style="width:0%"></i></span>
+      </div>
       <p class="fortune-msg" id="fortune-msg"></p>
+      <p class="stats" id="stats"></p>
+      <div class="life">
+        <h3>生活あるある運</h3>
+        <div id="life-rows"></div>
+      </div>
       <dl class="cats" id="cats"></dl>
       <div class="lucky">
         <span>幸運の色 <b><span class="color-dot" id="color-dot"></span><span id="lucky-color"></span></b></span>
@@ -268,18 +265,24 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     <div class="sub-actions" id="sub-actions">
       <a class="btn-sub" id="btn-share" href="#" target="_blank" rel="noopener">Xでシェアする</a>
       <button class="btn-sub ghost" id="btn-save" type="button">結果画像を保存</button>
+      <a class="btn-sub next" href="hatsuyume.html">次のツール：初夢メーカー ›</a>
     </div>
     <p class="count" id="count"></p>
   </div>
 
-  <nav class="next-tools" id="next-tools" aria-label="次はこれ">
-    <h2>次はこれ</h2>
+  <div class="ad-slot" id="ad-result-1" aria-label="広告" hidden>
+    <div class="ad-label">広告</div>
+    <div class="ad-frame">
+      <!-- admax -->
+      <script src="https://adm.shinobi.jp/o/5ecf54e3227ce12cd6c71e354d3edfcd"></script>
+      <!-- admax -->
+    </div>
+  </div>
+
+  <nav class="next-tools" id="next-tools" aria-label="ほかのツール">
+    <h2>ほかのツール</h2>
     <a class="next-link" href="joya.html">
       <span><span class="next-name">除夜の鐘108回</span><span class="next-desc">煩悩をひとつずつ消していく</span></span>
-      <span class="next-arrow" aria-hidden="true">›</span>
-    </a>
-    <a class="next-link" href="hatsuyume.html">
-      <span><span class="next-name">初夢メーカー</span><span class="next-desc">リールを止めて、今年の初夢を作ろう</span></span>
       <span class="next-arrow" aria-hidden="true">›</span>
     </a>
     <a class="next-link" href="otoshidama.html">
@@ -292,15 +295,7 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     </a>
   </nav>
 
-  <div class="ad-slot" id="ad-start" aria-label="広告">
-    <div class="ad-label">広告</div>
-    <div class="ad-frame">
-      <!-- admax -->
-      <script src="https://adm.shinobi.jp/o/5ecf54e3227ce12cd6c71e354d3edfcd"></script>
-      <!-- admax -->
-    </div>
-  </div>
-  <div class="ad-slot" id="ad-result" aria-label="広告" hidden>
+  <div class="ad-slot" id="ad-result-2" aria-label="広告" hidden>
     <div class="ad-label">広告</div>
     <div class="ad-frame">
       <!-- admax -->
@@ -316,61 +311,62 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
 (function(){
   "use strict";
   var CAT_NAMES = ["願望","仕事","金運","恋愛","健康","学問","旅行","失物"];
+  /* score: 運勢スコアの範囲 / life: 生活あるある率の中心 */
   var FORTUNES = [
-    { name:"大吉", title:"2027年は、追い風に乗る年。", weight:15, cls:"daiki",
-      waka:[["朝日さす 峰の松風 澄みわたり","あさひさす みねのまつかぜ すみわたり"],
-            ["春の野に 花咲き満ちて 鳥歌う","はるののに はなさきみちて とりうたう"]],
-      msgs:["何をやっても上手くいく年。迷ったら進む方を選んで。",
-            "追い風が吹いている。大きな一歩を踏み出すなら今年。"],
+    { name:"大吉", title:"追い風に乗る人", weight:15, cls:"daiki", score:[92,100], life:88,
+      msgs:["2027年は追い風の年。迷ったら進む方を選んで。",
+            "何をやっても上手くいく年。大きな一歩は今年。"],
       cats:["叶う。欲張りなくらいがちょうどいい","大きな仕事が舞い込む。任されて吉",
             "実り多い。貯めるより回して増やす","良縁あり。素直な気持ちが届く",
             "すこぶる良い。新しい習慣が続く","集中力が冴える。難関も越えられる",
             "遠くへ行くほど吉。思い立ったら出発","すぐ見つかる。身近な場所を探して"] },
-    { name:"中吉", title:"2027年は、続けたことが実る年。", weight:20, cls:"",
-      waka:[["川の瀬に 玉磨かれて 光あり","かわのせに たまみがかれて ひかりあり"],
-            ["若竹の 伸びゆく空に 雲晴れる","わかたけの のびゆくそらに くもはれる"]],
-      msgs:["着実に実る年。続けてきたことが形になってくる。",
-            "良い出会いに恵まれる。人の縁を大切に。"],
+    { name:"中吉", title:"続けたことが実る人", weight:20, cls:"", score:[80,91], life:74,
+      msgs:["2027年は、続けてきたことが形になる年。",
+            "良い出会いに恵まれる年。人の縁を大切に。"],
       cats:["時間をかければ叶う","信頼が積み上がる。人に頼られて吉",
             "堅実に増える。計画的な出費は吉","穏やかに深まる。焦らず育てて",
             "良好。睡眠を整えるとさらに良い","努力が実る。復習が効く",
             "近場の小旅行が吉","出てくる。諦めずに探して"] },
-    { name:"小吉", title:"2027年は、小さな幸せが積み重なる年。", weight:20, cls:"",
-      waka:[["野の花の 小さく咲きて 香り立つ","のはなの ちいさくさきて かおりたつ"],
-            ["夕凪に 船は静かに 港着く","ゆうなぎに ふねはしずかに みなとつく"]],
-      msgs:["小さな幸せが積み重なる年。日常を丁寧に。",
+    { name:"小吉", title:"小さな幸せを拾う人", weight:20, cls:"", score:[68,79], life:62,
+      msgs:["2027年は、小さな幸せが積み重なる年。",
             "無理のないペースが吉。比べないことが近道。"],
       cats:["小さな願いから叶う","自分のペースで進めて吉",
             "小さな得が重なる。衝動買いは控えて","さりげない優しさが実る",
             "概ね良好。冷えに注意","コツコツが効く。毎日少しずつ",
             "日帰りが吉。無理な行程は避けて","思いがけない場所から出る"] },
-    { name:"吉", title:"2027年は、土台を固める年。", weight:25, cls:"",
-      waka:[["里の秋 稲穂ゆれて 実りあり","さとのあき いなほゆれて みのりあり"],
-            ["冬の日に 囲炉裏の火影 あたたかし","ふゆのひに いろりのほかげ あたたかし"]],
-      msgs:["平穏で安定した年。土台を固めるのに向いている。",
+    { name:"吉", title:"土台を固める人", weight:25, cls:"", score:[55,67], life:52,
+      msgs:["2027年は平穏で安定した年。土台固めに向いてる。",
             "やるべきことをやれば、ちゃんと返ってくる年。"],
       cats:["叶うが、急がないこと","安定。基本を守れば崩れない",
             "出入りは穏やか。見栄の出費に注意","平穏。いつもの距離感が心地よい",
             "変わりなし。それが一番","基礎固めに最適な時期",
             "計画を立てれば吉","探せば出る。整理整頓が鍵"] },
-    { name:"末吉", title:"2027年は、種をまいて待つ年。", weight:15, cls:"",
-      waka:[["雪の下 芽吹く力を 蓄えて","ゆきのした めぶくちからを たくわえて"],
-            ["遠山に 霞たなびき 春近し","とおやまに かすみたなびき はるちかし"]],
+    { name:"末吉", title:"種をまいて待つ人", weight:15, cls:"", score:[40,54], life:40,
       msgs:["出だしはゆっくり、終わりは上向き。諦めないで。",
             "今は種まきの時期。芽が出るのは少し先。"],
       cats:["遅れて叶う。待つことが大事","下積みが後で効く。腐らないで",
             "後半に上向く。前半は守りで","ゆっくり近づく。急かさないこと",
             "疲れを溜めないこと。休養が吉","結果は後からついてくる",
             "延期も吉。無理に行かない","出にくい。新しいものに替えても吉"] },
-    { name:"凶", title:"2027年は、慎重にいけば大丈夫な年。", weight:5, cls:"kyo",
-      waka:[["荒波に 舟は揺れども 岸近し","あらなみに ふねはゆれども きしちかし"],
-            ["曇り空 やがて晴れ間も 見えてくる","くもりぞら やがてはれまも みえてくる"]],
+    { name:"凶", title:"厄落とし完了の人", weight:5, cls:"kyo", score:[8,39], life:22,
       msgs:["慎重にいけば大丈夫。凶は「気をつけて」の合図。",
             "ここが底なら、あとは上がるだけ。笑って過ごそう。"],
       cats:["今は叶いにくい。願いを温めて","無理な勝負は避けて、守りを固めて",
             "大きな出費は控えて。財布の紐を締めて","誤解に注意。言葉を選んで",
             "無理は禁物。早めの休養を","焦りは禁物。基礎に戻って",
             "見送るが吉。家で過ごすのも良い","出にくい。執着を手放して吉"] }
+  ];
+  var LIFE_POOL = [
+    "洗濯前にポケットを確認できる率",
+    "コンビニで当たりの新作を引く率",
+    "充電器を忘れずに持っていく率",
+    "電車で座れる率",
+    "傘を置き忘れない率",
+    "レジで一番速い列を選ぶ率",
+    "信号に引っかからず歩ける率",
+    "冷蔵庫の奥で賞味期限切れを見つけない率",
+    "寝る前にスマホを置ける率",
+    "ガチャで欲しい方が出る率"
   ];
   var COLORS = [
     ["朱色","#BC3B2A"],["山吹色","#E8A81C"],["萌黄色","#8FAE4B"],["浅葱色","#3E8E9E"],
@@ -386,12 +382,41 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     "四十一","四十二","四十三","四十四","四十五","四十六","四十七","四十八","四十九","五十"];
 
   function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function randInt(lo, hi){ return lo + Math.floor(Math.random()*(hi-lo+1)); }
   function drawFortune(){
     var total = FORTUNES.reduce(function(s,f){return s+f.weight;},0);
     var r = Math.random()*total;
-    for (var i=0;i<FORTUNES.length;i++){ r -= FORTUNES[i].weight; if (r < 0) return FORTUNES[i]; }
-    return FORTUNES[FORTUNES.length-1];
+    for (var i=0;i<FORTUNES.length;i++){ r -= FORTUNES[i].weight; if (r < 0) return i; }
+    return FORTUNES.length-1;
   }
+  function pickLife(f){
+    var pool = LIFE_POOL.slice(), out = [];
+    for (var i=0;i<3;i++){
+      var name = pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+      var pct = Math.max(3, Math.min(99, f.life + randInt(-18,18)));
+      out.push({ name:name, pct:pct });
+    }
+    return out;
+  }
+
+  /* 今日の記録(localStorage): 回数・大吉数・今日のベスト・引いた運勢の種類 */
+  var STORE_KEY = "muimuich-omikuji-v1";
+  function todayKey(){
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+  }
+  function loadStore(){
+    var s = null;
+    try{ s = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); }catch(e){}
+    if (!s || typeof s !== "object") s = {};
+    if (s.date !== todayKey()){ s.date = todayKey(); s.draws = 0; s.daiki = 0; s.best = -1; }
+    if (!Array.isArray(s.seen)) s.seen = [];
+    return s;
+  }
+  function saveStore(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){}
+  }
+  var store = loadStore();
 
   var boxWrap = document.getElementById("box-wrap");
   var boxArea = document.getElementById("box-area");
@@ -404,7 +429,47 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
   var countEl = document.getElementById("count");
   var confetti = document.getElementById("confetti");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var draws = 0, daikiCount = 0, current = null, busy = false, audioCtx = null;
+  var current = null, busy = false, audioCtx = null;
+
+  /* 締切表示: 2027年1月1日0時まで / 年を過ぎたら2027年の○日目 */
+  function updateDeadline(){
+    var el = document.getElementById("deadline");
+    var now = new Date();
+    var target = new Date(2027, 0, 1, 0, 0, 0);
+    if (now < target){
+      var ms = target - now;
+      var hours = Math.floor(ms / 3600000);
+      var mins = Math.floor((ms % 3600000) / 60000);
+      if (hours >= 48){
+        el.innerHTML = "2027年まであと <b>" + Math.floor(hours/24) + "日" + (hours%24) + "時間</b>";
+      } else {
+        el.innerHTML = "2027年まであと <b>" + hours + "時間" + mins + "分</b>";
+      }
+    } else {
+      var day = Math.floor((now - target) / 86400000) + 1;
+      el.innerHTML = "2027年 <b>" + day + "日目</b>の運勢";
+    }
+  }
+  updateDeadline();
+  setInterval(updateDeadline, 60000);
+
+  function renderCollection(){
+    var chips = document.getElementById("chips");
+    chips.innerHTML = "";
+    FORTUNES.forEach(function(f){
+      var c = document.createElement("span");
+      c.className = "chip" + (store.seen.indexOf(f.name) >= 0 ? " got" + (f.cls==="kyo" ? " kyo" : "") : "");
+      c.textContent = f.name;
+      chips.appendChild(c);
+    });
+    var head = "引いた運勢 <b>" + store.seen.length + "/6種</b>";
+    if (store.draws > 0){
+      head += "　今日 <b>" + store.draws + "回</b>・ベスト <b>" +
+        (store.best >= 0 ? FORTUNES[store.best].name : "—") + "</b>";
+    }
+    document.getElementById("col-head").innerHTML = head;
+  }
+  renderCollection();
 
   function ringBell(){
     bellWrap.classList.remove("ringing"); void bellWrap.offsetWidth;
@@ -439,22 +504,54 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     confetti.classList.add("go");
   }
 
+  function titleFor(f, draws){
+    if (f.name === "大吉" && draws === 1) return "一発大吉の人";
+    if (f.name === "大吉" && draws >= 10) return "粘り勝ち大吉の人";
+    if (draws >= 30) return "引き直しの達人";
+    return f.title;
+  }
+
   function showResult(){
-    var f = drawFortune();
+    var idx = drawFortune();
+    var f = FORTUNES[idx];
     var color = pick(COLORS);
-    var waka = pick(f.waka);
-    current = { fortune:f, msg:pick(f.msgs), color:color, item:pick(ITEMS),
-                waka:waka, no:pick(KANJI_NUM) };
-    draws++; if (f.name === "大吉") daikiCount++;
+    store.draws++;
+    if (f.name === "大吉") store.daiki++;
+    if (store.best < 0 || idx < store.best) store.best = idx;
+    if (store.seen.indexOf(f.name) < 0) store.seen.push(f.name);
+    saveStore();
+
+    var score = randInt(f.score[0], f.score[1]);
+    var life = pickLife(f);
+    var title = titleFor(f, store.draws);
+    var daikiRate = Math.round(store.daiki / store.draws * 100);
+    current = { fortune:f, idx:idx, msg:pick(f.msgs), color:color, item:pick(ITEMS),
+                no:pick(KANJI_NUM), score:score, life:life, title:title,
+                draws:store.draws, daiki:store.daiki, daikiRate:daikiRate,
+                best:FORTUNES[store.best].name, seen:store.seen.length };
 
     document.getElementById("slip-no").textContent = "第" + current.no + "番";
     var fortuneEl = document.getElementById("fortune");
     fortuneEl.textContent = f.name;
     fortuneEl.className = "fortune" + (f.cls ? " " + f.cls : "");
-    document.getElementById("fortune-title").textContent = f.title;
-    document.getElementById("waka").textContent = waka[0];
-    document.getElementById("waka-yomi").textContent = waka[1];
+    document.getElementById("title-badge").textContent = "称号「" + title + "」";
+    document.getElementById("score").textContent = score;
+    document.getElementById("score-bar").style.width = score + "%";
     document.getElementById("fortune-msg").textContent = current.msg;
+    document.getElementById("stats").innerHTML =
+      "今日 <b>" + store.draws + "回目</b>でこの結果　・　大吉率 <b>" + daikiRate + "%</b>（" +
+      store.daiki + "/" + store.draws + "回）<br>今日のベスト運勢 <b>" + current.best + "</b>　・　引いた運勢 <b>" +
+      store.seen.length + "/6種</b>";
+
+    var lifeEl = document.getElementById("life-rows");
+    lifeEl.innerHTML = "";
+    life.forEach(function(item){
+      var row = document.createElement("div"); row.className = "life-row";
+      var nm = document.createElement("span"); nm.className = "life-name"; nm.textContent = item.name;
+      var pc = document.createElement("span"); pc.className = "life-pct"; pc.textContent = item.pct + "%";
+      row.appendChild(nm); row.appendChild(pc); lifeEl.appendChild(row);
+    });
+
     var catsEl = document.getElementById("cats");
     catsEl.innerHTML = "";
     CAT_NAMES.forEach(function(name, i){
@@ -467,20 +564,24 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     document.getElementById("color-dot").style.background = color[1];
     document.getElementById("lucky-item").textContent = current.item;
 
+    document.body.classList.add("has-result");
     boxArea.style.display = "none";
     slip.classList.remove("show"); void slip.offsetWidth; slip.classList.add("show");
     subActions.classList.add("show");
     nextTools.classList.add("show");
-    document.getElementById("ad-start").hidden = true;
-    document.getElementById("ad-result").hidden = false;
-    btn.textContent = "もう一度引く";
+    document.getElementById("ad-result-1").hidden = false;
+    document.getElementById("ad-result-2").hidden = false;
+    btn.textContent = "もう1回引く";
     ritual.textContent = f.name === "凶" ? "凶は木に結んで、引き直して大丈夫" : "良い一年になりますように";
-    countEl.innerHTML = "<b>" + draws + "回</b>引いて、大吉は<b>" + daikiCount + "回</b>（" +
-      Math.round(daikiCount / draws * 100) + "%）";
+    countEl.innerHTML = "今日<b>" + store.draws + "回</b>引いて、大吉は<b>" + store.daiki +
+      "回</b>（大吉率" + daikiRate + "%）";
+    renderCollection();
     if (f.name === "大吉" && !reduced) makeConfetti();
 
-    var text = "2027年の運勢は『" + f.name + "』でした！\n" + f.title + "\n" + current.msg +
-      "\n幸運の色は" + color[0] + "。\n#2027おみくじガチャ";
+    var topLife = life.slice().sort(function(a,b){return b.pct-a.pct;})[0];
+    var text = "2027年の運勢は『" + f.name + "』、称号は「" + title + "」でした\n" +
+      "運勢スコア " + score + "/100（今日" + store.draws + "回目・大吉率" + daikiRate + "%）\n" +
+      topLife.name + "は" + topLife.pct + "%らしい\n#2027おみくじガチャ";
     document.getElementById("btn-share").href =
       "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) +
       "&url=" + encodeURIComponent(location.href);
@@ -492,10 +593,10 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     slip.classList.remove("show");
     subActions.classList.remove("show");
     nextTools.classList.remove("show");
+    document.body.classList.remove("has-result");
     boxArea.style.display = "";
     ritual.textContent = "鈴を鳴らして、手を合わせて…";
     if (!reduced) ringBell();
-    var wait = reduced ? 0 : 700;
     setTimeout(function(){
       ritual.textContent = "筒を振って、籤を引いて…";
       if (!reduced){
@@ -507,53 +608,75 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
         showResult();
         busy = false; btn.disabled = false;
       }, reduced ? 0 : 900);
-    }, wait);
+    }, reduced ? 0 : 700);
   });
 
+  /* 結果画像: そのままネタになる1枚(1080x1350) */
   document.getElementById("btn-save").addEventListener("click", function(){
     if (!current) return;
-    var c = document.createElement("canvas"); c.width = 900; c.height = 1600;
+    var c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
     var x = c.getContext("2d");
     var serif = "'Hiragino Mincho ProN','Yu Mincho',serif";
-    x.fillStyle = "#FFFDF6"; x.fillRect(0,0,900,1600);
-    x.strokeStyle = "#DCC9A8"; x.lineWidth = 3; x.strokeRect(36,36,828,1528);
-    x.strokeStyle = "#EADFC4"; x.lineWidth = 1.5; x.strokeRect(52,52,796,1496);
-    x.textAlign = "center"; x.fillStyle = "#7A6A58";
-    x.font = "34px " + serif;
-    x.fillText("第" + current.no + "番　二〇二七年 運勢", 450, 140);
-    x.fillStyle = current.fortune.name === "大吉" ? "#BC3B2A" : "#2E2118";
-    x.font = "bold 230px " + serif;
-    x.fillText(current.fortune.name, 450, 400);
-    x.fillStyle = "#9C2B1E"; x.font = "bold 38px " + serif;
-    x.fillText(current.fortune.title, 450, 462);
-    x.strokeStyle = "#DCC9A8"; x.beginPath(); x.moveTo(110,492); x.lineTo(790,492); x.stroke();
-    x.fillStyle = "#2E2118"; x.font = "40px " + serif;
-    x.fillText(current.waka[0], 450, 562);
-    x.fillStyle = "#7A6A58"; x.font = "28px " + serif;
-    x.fillText(current.waka[1], 450, 612);
-    x.strokeStyle = "#DCC9A8"; x.beginPath(); x.moveTo(110,650); x.lineTo(790,650); x.stroke();
-    x.fillStyle = "#2E2118"; x.font = "36px " + serif;
-    wrapText(x, current.msg, 450, 716, 660, 58);
+    x.fillStyle = "#FAF5EA"; x.fillRect(0,0,1080,1350);
+    x.fillStyle = "#FFFDF6"; x.fillRect(60,60,960,1230);
+    x.strokeStyle = "#DCC9A8"; x.lineWidth = 3; x.strokeRect(60,60,960,1230);
+    x.strokeStyle = "#EADFC4"; x.lineWidth = 1.5; x.strokeRect(80,80,920,1190);
+    x.textAlign = "center";
+    x.fillStyle = "#7A6A58"; x.font = "34px " + serif;
+    x.fillText("第" + current.no + "番　二〇二七年 運勢", 540, 155);
+    x.fillStyle = current.fortune.name === "大吉" ? "#BC3B2A" :
+                  current.fortune.name === "凶" ? "#4A4238" : "#2E2118";
+    x.font = "bold 250px " + serif;
+    x.fillText(current.fortune.name, 540, 420);
+    /* 称号バッジ */
+    var label = "称号「" + current.title + "」";
+    x.font = "bold 42px " + serif;
+    var w = x.measureText(label).width + 64;
+    x.strokeStyle = "#BC3B2A"; x.lineWidth = 3;
+    roundRect(x, 540 - w/2, 462, w, 72, 36); x.stroke();
+    x.fillStyle = "#9C2B1E";
+    x.fillText(label, 540, 512);
+    x.fillStyle = "#2E2118"; x.font = "bold 64px " + serif;
+    x.fillText("運勢スコア " + current.score + " / 100", 540, 632);
+    x.fillStyle = "#EFE3C8"; roundRect(x, 240, 656, 600, 20, 10); x.fill();
+    x.fillStyle = "#BC3B2A"; roundRect(x, 240, 656, 600 * current.score / 100, 20, 10); x.fill();
+    x.fillStyle = "#2E2118"; x.font = "38px " + serif;
+    wrapText(x, current.msg, 540, 748, 820, 56);
+    x.fillStyle = "#7A6A58"; x.font = "34px sans-serif";
+    x.fillText("今日" + current.draws + "回目でこの結果 ・ 大吉率" + current.daikiRate +
+      "% ・ 今日のベスト " + current.best, 540, 862);
+    /* 生活あるある */
+    var y = 936;
     x.textAlign = "left";
-    var y = 862;
-    CAT_NAMES.forEach(function(name, i){
-      x.fillStyle = "#9C2B1E"; x.font = "bold 32px " + serif;
-      x.fillText(name, 110, y);
-      x.fillStyle = "#2E2118"; x.font = "30px sans-serif";
-      x.fillText(current.fortune.cats[i], 230, y);
-      x.strokeStyle = "#EFE3C8"; x.beginPath(); x.moveTo(110,y+20); x.lineTo(790,y+20); x.stroke();
-      y += 68;
+    current.life.forEach(function(item){
+      x.fillStyle = "#2E2118"; x.font = "36px sans-serif";
+      x.fillText(item.name, 150, y);
+      x.fillStyle = "#9C2B1E"; x.font = "bold 46px " + serif; x.textAlign = "right";
+      x.fillText(item.pct + "%", 930, y);
+      x.textAlign = "left";
+      x.strokeStyle = "#EFE3C8"; x.lineWidth = 1.5;
+      x.beginPath(); x.moveTo(150, y + 22); x.lineTo(930, y + 22); x.stroke();
+      y += 84;
     });
     x.textAlign = "center"; x.fillStyle = "#7A6A58"; x.font = "32px sans-serif";
-    x.fillText("幸運の色：" + current.color[0] + "　幸運の品：" + current.item, 450, y + 30);
-    x.fillStyle = "#BC3B2A"; x.font = "bold 34px sans-serif";
-    x.fillText("#2027おみくじガチャ", 450, 1500);
+    x.fillText("幸運の色：" + current.color[0] + "　幸運の品：" + current.item, 540, y + 26);
+    x.fillStyle = "#BC3B2A"; x.font = "bold 38px sans-serif";
+    x.fillText("#2027おみくじガチャ", 540, 1246);
     var a = document.createElement("a");
     a.download = "omikuji-2027.png";
     a.href = c.toDataURL("image/png");
     a.click();
   });
 
+  function roundRect(x, px, py, w, h, r){
+    x.beginPath();
+    x.moveTo(px + r, py);
+    x.arcTo(px + w, py, px + w, py + h, r);
+    x.arcTo(px + w, py + h, px, py + h, r);
+    x.arcTo(px, py + h, px, py, r);
+    x.arcTo(px, py, px + w, py, r);
+    x.closePath();
+  }
   function wrapText(x, text, cx, y, maxW, lh){
     var line = "", lines = [];
     for (var i=0;i<text.length;i++){

@@ -75,6 +75,23 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
   box-shadow:0 0 44px rgba(255,214,120,.8)}
 .combo-line.blaze .combo-pill b{font-size:27px}
 .combo-line.pop .combo-pill{animation:comboPop .4s ease}
+.countdown{margin-top:10px;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.countdown b{color:var(--gold-bright);font-weight:700;font-variant-numeric:tabular-nums}
+.stage-title{margin-top:10px;font-size:14px;letter-spacing:.1em;color:#d5daec}
+.stage-title b{color:var(--gold-bright);font-weight:700}
+.stage-title small{display:block;margin-top:3px;font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.stage-title.pop{animation:comboPop .45s ease}
+.stage.shake{animation:stageShake .32s ease}
+@keyframes stageShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}55%{transform:translateX(3px)}80%{transform:translateX(-1px)}}
+.tag-fly{position:absolute;top:196px;left:50%;z-index:5;pointer-events:none;writing-mode:vertical-rl;
+  padding:11px 5px 9px;border-radius:3px;font-size:15px;letter-spacing:.22em;color:#4a3517;
+  background:linear-gradient(180deg,#f8eed4,#e9d6ae);border:1px solid rgba(160,120,60,.75);
+  box-shadow:0 8px 20px rgba(0,0,0,.45);animation:tagFly 1.05s ease-out forwards}
+.tag-fly.perfect{background:linear-gradient(180deg,#fff3d6,#f2d492);border-color:#ffe9b0;
+  box-shadow:0 0 26px rgba(255,220,140,.85),0 8px 20px rgba(0,0,0,.45)}
+@keyframes tagFly{0%{opacity:0;transform:translate(-50%,6px) rotate(0) scale(.9)}
+  16%{opacity:1;transform:translate(-50%,0) rotate(calc(var(--tr) * .3)) scale(1)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--tx)),-158px) rotate(var(--tr)) scale(1.04)}}
 @keyframes comboPop{0%{transform:scale(.8)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
 /* 良い音の瞬間、画面全体がほんのり明るくなる */
 .flash{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
@@ -219,18 +236,22 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
   background:radial-gradient(circle,rgba(255,230,175,.95) 0%,rgba(250,180,105,.5) 42%,rgba(250,180,105,0) 70%);
   pointer-events:none;animation:sunrise 2.6s ease forwards}
 @keyframes sunrise{from{transform:translateY(70px);opacity:0}to{transform:translateY(0);opacity:1}}
-.result .big{position:relative;font-size:25px;letter-spacing:.16em}
+.result .big{position:relative;font-size:22px;letter-spacing:.08em;white-space:nowrap}
 .result .title{position:relative;margin-top:16px;font-size:15px;letter-spacing:.2em;color:var(--muted)}
 .result .title-name{position:relative;margin-top:6px;font-size:31px;letter-spacing:.14em;color:var(--gold-bright);
   text-shadow:0 0 26px rgba(242,212,146,.45)}
 .result .one-line{position:relative;margin-top:14px;font-size:16px;line-height:1.9;color:#fff3d6}
-.stats{position:relative;display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
-.stat{min-width:80px;padding:12px 8px;border:1px solid rgba(243,234,216,.22);background:rgba(7,11,26,.45)}
+.stats{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.stat{min-width:0;padding:12px 8px;border:1px solid rgba(243,234,216,.22);background:rgba(7,11,26,.45)}
 .stat .v{font-size:21px;font-variant-numeric:tabular-nums}
 .stat .k{margin-top:4px;font-size:11px;letter-spacing:.14em;color:var(--muted)}
 .result p.msg{position:relative;margin-top:18px;font-size:14px;line-height:1.9;color:#efe6cf}
-.actions{display:none;margin-top:22px;gap:12px;justify-content:center;flex-wrap:wrap}
+.actions{display:none;margin:22px auto 0;gap:10px;flex-direction:column;align-items:stretch;max-width:360px}
 .actions.show{display:flex}
+.actions .btn{justify-content:center}
+.btn.main{font-size:18px;padding:18px 26px;border-color:var(--gold-bright);
+  background:linear-gradient(180deg,#f6dd9f,#d9b26a);color:var(--ink);
+  box-shadow:0 8px 26px rgba(217,178,106,.35)}
 .btn{font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.06em;
   border-radius:999px;padding:13px 26px;cursor:pointer;text-decoration:none;
   border:1px solid var(--paper);background:var(--paper);color:var(--ink);
@@ -261,6 +282,8 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
   .judge.show{animation:none;opacity:1}
   .ring{display:none}
   .combo-line.pop .combo-pill{animation:none}
+  .stage.shake,.stage-title.pop{animation:none}
+  .tag-fly{display:none}
 }
 </style>
 </head>
@@ -276,20 +299,21 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
   <a class="back" href="index.html">← 一覧へ</a>
   <header>
     <h1>除夜の鐘108回</h1>
-    <p class="lead">夜の寺で、鐘を108回鳴らしてください。<br>
+    <p class="lead">鐘を108回鳴らして、煩悩を消そう。<br>
     白い印が<b>金色</b>に重なった瞬間に叩くと<b>「バッチリ！」</b><br>
-    真ん中の白なら<b>「極上！」</b>の音が長く響きます。<br>
-    続けて決めるとコンボが伸びて、<br>演出も称号も良くなります。</p>
+    真ん中の白なら<b>「極上！」</b>コンボで称号が上がります。</p>
+    <p class="countdown" id="countdown"></p>
   </header>
 
   <div class="counter" aria-live="polite">
     <p class="count-now"><span id="now">0</span><small>/ 108</small></p>
-    <p class="count-rest" id="rest">あと108回</p>
+    <p class="count-rest" id="rest">残り煩悩 108</p>
     <div class="bar" aria-hidden="true"><i id="bar-fill"></i></div>
     <p class="combo-line" id="combo-line"></p>
+    <p class="stage-title" id="stage-title"></p>
   </div>
 
-  <section class="stage">
+  <section class="stage" id="stage">
     <!-- 寺の屋根と柱、灯籠のシルエット -->
     <svg class="temple" viewBox="0 0 520 430" aria-hidden="true">
       <defs>
@@ -377,7 +401,7 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     </button>
 
     <div class="timing" id="timing">
-      <p class="timing-label">白い印が<b>金色</b>に重なった瞬間に、鐘を叩く</p>
+      <p class="timing-label"><b>金色</b>に重なった瞬間に、鐘を叩く</p>
       <div class="track" id="track" aria-hidden="true">
         <div class="zone" id="zone"></div>
         <div class="zone-core" id="zone-core"></div>
@@ -390,7 +414,7 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
       <p class="feedback" id="feedback" aria-live="polite"></p>
     </div>
 
-    <p class="hint" id="hint">鐘をタップ</p>
+    <p class="hint" id="hint">鐘をタップして始める（音が出ます）</p>
     <p class="milestone" id="milestone"></p>
   </section>
 
@@ -402,16 +426,17 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     <p class="one-line" id="one-line"></p>
     <div class="stats">
       <div class="stat"><p class="v" id="stat-time">-</p><p class="k">かかった時間</p></div>
-      <div class="stat"><p class="v" id="stat-good">-</p><p class="k">バッチリ以上</p></div>
-      <div class="stat"><p class="v" id="stat-perfect">-</p><p class="k">極上</p></div>
+      <div class="stat"><p class="v" id="stat-good">-</p><p class="k">バッチリ率</p></div>
       <div class="stat"><p class="v" id="stat-combo">-</p><p class="k">最大コンボ</p></div>
+      <div class="stat"><p class="v" id="stat-best">-</p><p class="k">自己ベストとの差</p></div>
     </div>
     <p class="msg" id="result-text"></p>
   </section>
   <div class="actions" id="actions">
+    <button class="btn main" id="btn-again" type="button">もう1回鳴らす</button>
     <a class="btn" id="btn-share" href="#" target="_blank" rel="noopener">Xでシェアする</a>
     <button class="btn ghost" id="btn-save" type="button">結果画像を保存</button>
-    <button class="btn ghost" id="btn-again" type="button">もう一度鳴らす</button>
+    <a class="btn ghost" href="omikuji.html">次のツール：おみくじガチャ</a>
   </div>
 
   <nav class="next-links" id="next-links" aria-label="次はこれ">
@@ -424,7 +449,7 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     </ul>
   </nav>
 
-  <div class="ad-slot" id="ad-start" aria-label="広告">
+  <div class="ad-slot" id="ad-start" aria-label="広告" hidden>
     <div class="ad-label">広告</div>
     <div class="ad-frame">
       <!-- admax -->
@@ -486,6 +511,9 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
   var actionsEl = document.getElementById("actions");
   var shareEl = document.getElementById("btn-share");
   var nextEl = document.getElementById("next-links");
+  var stageEl = document.getElementById("stage");
+  var stageTitleEl = document.getElementById("stage-title");
+  var countdownEl = document.getElementById("countdown");
   var lastResult = null;
 
   /* 星と雪を散らす */
@@ -512,6 +540,49 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
   var count = 0, startedAt = null, finished = false;
   var goodCount = 0, perfectCount = 0, combo = 0, maxCombo = 0;
   var audioCtx = null, lastSoundAt = 0;
+
+  /* ---------- 段階称号と年越しまでの時間 ---------- */
+  var STAGES = [
+    {at:0,   name:"見習いの鐘つき"},
+    {at:1,   name:"煩悩と向き合う人"},
+    {at:27,  name:"四分の一を消した人"},
+    {at:54,  name:"半分消えた人"},
+    {at:81,  name:"夜明けが見えた人"},
+    {at:100, name:"あと少しの人"}
+  ];
+  var stageIdx = -1;
+  function updateStageTitle(){
+    var i = 0;
+    for (var k = 0; k < STAGES.length; k++) if (count >= STAGES[k].at) i = k;
+    var next = STAGES[i + 1];
+    stageTitleEl.innerHTML = "今の称号 <b>「" + STAGES[i].name + "」</b>" +
+      (next ? "<small>" + next.at + "回で「" + next.name + "」になります</small>"
+            : "<small>108回で完走です</small>");
+    if (i !== stageIdx){
+      var first = stageIdx === -1;
+      stageIdx = i;
+      if (!first && !reduced){
+        stageTitleEl.classList.remove("pop"); void stageTitleEl.offsetWidth;
+        stageTitleEl.classList.add("pop");
+      }
+    }
+  }
+  updateStageTitle();
+
+  function updateCountdown(){
+    var now = new Date();
+    var target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+    var diff = target - now;
+    if (diff <= 0){ countdownEl.textContent = ""; return; }
+    var sec = Math.floor(diff / 1000);
+    var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600),
+        m = Math.floor(sec % 3600 / 60), ss = sec % 60;
+    countdownEl.innerHTML = "年越しまであと <b>" +
+      (d > 0 ? d + "日 " + h + "時間 " + m + "分"
+             : h + "時間 " + m + "分 " + ss + "秒") + "</b>";
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
 
   /* ---------- タイミングバー ---------- */
   var ZONE_HALF = 13;      /* 金色ゾーンの半分の幅(%) */
@@ -732,6 +803,23 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     }
   }
 
+  function spawnTag(word, kind){
+    if (kind === 0 || reduced) return;
+    var tag = document.createElement("span");
+    tag.className = "tag-fly" + (kind === 2 ? " perfect" : "");
+    tag.textContent = word;
+    tag.style.setProperty("--tx", (Math.random() * 150 - 75) + "px");
+    tag.style.setProperty("--tr", (Math.random() * 44 - 22) + "deg");
+    layerEl.appendChild(tag);
+    setTimeout(function(){ tag.remove(); }, 1150);
+  }
+  function shakeStage(kind){
+    if (reduced) return;
+    if (!(kind === 2 || combo === 10 || combo === 20 || combo === 30 || count === TOTAL)) return;
+    stageEl.classList.remove("shake"); void stageEl.offsetWidth;
+    stageEl.classList.add("shake");
+  }
+
   var judgeTimer = null;
   function showJudge(kind){
     judgeEl.className = "judge " + (kind === 2 ? "perfect" : (kind === 1 ? "good" : "normal"));
@@ -814,21 +902,46 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     lastResult = {title:title, oneLine:oneLine, rate:rate, elapsed:elapsed};
     document.getElementById("title-name").textContent = title;
     document.getElementById("one-line").textContent = oneLine;
+    /* 自己ベスト（バッチリ率）との差。記録はこの端末の中だけに残る */
+    var best = null;
+    try { best = JSON.parse(localStorage.getItem("muimuich-joya-best-v1") || "null"); } catch(e){}
+    var bestLabel, bestNote;
+    if (!best || typeof best.rate !== "number"){
+      bestLabel = "初回";
+      bestNote = "初回の記録です。次は超えにいきましょう。";
+    } else if (rate > best.rate){
+      bestLabel = "+" + (rate - best.rate) + "pt";
+      bestNote = "自己ベスト更新！ 前回はバッチリ率" + best.rate + "%でした。";
+    } else if (rate === best.rate){
+      bestLabel = "±0pt";
+      bestNote = "自己ベストと同点。あと1回で更新でした。";
+    } else {
+      bestLabel = "-" + (best.rate - rate) + "pt";
+      bestNote = "自己ベストはバッチリ率" + best.rate + "%。あと" + (best.rate - rate) + "ptでした。";
+    }
+    if (!best || rate > best.rate){
+      try { localStorage.setItem("muimuich-joya-best-v1",
+        JSON.stringify({rate:rate, good:goodCount, perfect:perfectCount,
+                        maxCombo:maxCombo, elapsed:elapsed})); } catch(e){}
+    }
+    lastResult.bestLabel = bestLabel;
     document.getElementById("stat-time").textContent = fmtTime(elapsed);
-    document.getElementById("stat-good").textContent = goodCount + "回（" + rate + "%）";
-    document.getElementById("stat-perfect").textContent = perfectCount + "回";
+    document.getElementById("stat-good").textContent = rate + "%（" + goodCount + "回）";
     document.getElementById("stat-combo").textContent = maxCombo + "連続";
+    document.getElementById("stat-best").textContent = bestLabel;
     resultText.innerHTML = "煩悩は、ひとまず全部消えました。" +
       (perfectCount > 0 ? "<br>極上の音は " + perfectCount + " 回。見事でした。" : "") +
       (comboBonus() > 0 ? "<br>最大" + maxCombo + "コンボが、称号の後押しになりました。" : "") +
+      "<br>" + bestNote +
       "<br>東の空が明るくなってきました。良い年をお迎えください。";
     resultEl.classList.add("show");
     actionsEl.classList.add("show");
     nextEl.classList.add("show");
-    document.getElementById("ad-start").hidden = true;
+    document.getElementById("ad-start").hidden = false;
     document.getElementById("ad-result").hidden = false;
     var text = "除夜の鐘を108回鳴らし終えました。称号は「" + title + "」。\n" + oneLine + "\n" +
-      "バッチリ以上 " + goodCount + "回（" + rate + "%）／極上 " + perfectCount + "回／最大コンボ " + maxCombo + "連続／" + fmtTime(elapsed) + "\n" +
+      "バッチリ率 " + rate + "%（" + goodCount + "回）／極上 " + perfectCount + "回／最大コンボ " + maxCombo + "連続／" + fmtTime(elapsed) + "\n" +
+      "自己ベストとの差 " + bestLabel + "\n" +
       "煩悩は全部消えたはず。\n#除夜の鐘108回";
     shareEl.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) +
       "&url=" + encodeURIComponent(location.href);
@@ -855,7 +968,8 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
 
     nowEl.textContent = count;
     var rest = TOTAL - count;
-    restEl.textContent = rest > 0 ? "あと" + rest + "回" : "鳴らし終えました";
+    restEl.textContent = "残り煩悩 " + rest;
+    updateStageTitle();
     barEl.style.width = (count / TOTAL * 100) + "%";
     document.documentElement.style.setProperty("--dawn", (count / TOTAL).toFixed(3));
     if (combo >= 2){
@@ -868,7 +982,7 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
       comboLine.textContent = goodCount > 0 ?
         "バッチリ以上 " + goodCount + "回" + (perfectCount > 0 ? "（極上 " + perfectCount + "回）" : "") : "";
     }
-    hintEl.textContent = count < TOTAL ? "鐘をタップ" : "";
+    hintEl.textContent = count < TOTAL ? "金色に重なった瞬間にタップ" : "";
 
     showJudge(kind);
     feedbackEl.className = "feedback" + (kind === 0 ? " normal" : "");
@@ -879,6 +993,8 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     if (kind >= 1) feedbackEl.classList.add("pop");
 
     spawnBonnou(BONNOU[(count - 1) % BONNOU.length], kind);
+    spawnTag(BONNOU[(count - 1) % BONNOU.length], kind);
+    shakeStage(kind);
     spawnRings(kind);
     flashScreen(kind);
     bellBtn.classList.remove("ringing", "good", "perfect"); void bellBtn.offsetWidth;
@@ -937,7 +1053,7 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     x.fillStyle = "#f3ead8";
     x.fillText("バッチリ以上 " + goodCount + "回（" + lastResult.rate + "%）", 540, statsY);
     x.fillText("極上 " + perfectCount + "回　最大コンボ " + maxCombo + "連続", 540, statsY + 76);
-    x.fillText("かかった時間 " + fmtTime(lastResult.elapsed), 540, statsY + 152);
+    x.fillText("かかった時間 " + fmtTime(lastResult.elapsed) + "　自己ベストとの差 " + lastResult.bestLabel, 540, statsY + 152);
     x.font = "38px 'Hiragino Mincho ProN','Yu Mincho',serif";
     x.fillStyle = "#f2d492";
     x.fillText("#除夜の鐘108回", 540, 1260);
@@ -965,7 +1081,8 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     count = 0; startedAt = null; finished = false;
     goodCount = 0; perfectCount = 0; combo = 0; maxCombo = 0;
     nowEl.textContent = "0";
-    restEl.textContent = "あと108回";
+    restEl.textContent = "残り煩悩 108";
+    stageIdx = -1; updateStageTitle();
     barEl.style.width = "0";
     comboLine.textContent = "";
     comboLine.className = "combo-line";
@@ -975,7 +1092,7 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     flashEl.className = "flash";
     raysEl.className = "rays";
     bellBtn.classList.remove("good", "perfect");
-    hintEl.textContent = "鐘をタップ";
+    hintEl.textContent = "鐘をタップして始める（音が出ます）";
     milestoneEl.textContent = "";
     layerEl.innerHTML = "";
     timingEl.style.visibility = "";
@@ -984,7 +1101,7 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     actionsEl.classList.remove("show");
     nextEl.classList.remove("show");
     lastResult = null;
-    document.getElementById("ad-start").hidden = false;
+    document.getElementById("ad-start").hidden = true;
     document.getElementById("ad-result").hidden = true;
     zoneCenter = 50; placeZone(); phaseStart = performance.now();
     window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
