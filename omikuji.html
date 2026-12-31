@@ -181,7 +181,7 @@ body.has-result .torii,body.has-result .lead{display:none}
 .next-link .next-arrow{flex:none;color:var(--shu);font-size:18px;line-height:1}
 .note{margin-top:24px;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
 
-/* AdMax: 結果の下にだけ出す */
+/* AdMax: 開始画面の下と結果の下に出す（プレイ中・結果カードの上には出さない） */
 .ad-slot{margin:0 auto;text-align:center;max-width:100%}
 .ad-slot:has(.ad-frame > :not(script)){margin:26px auto 4px}
 .ad-slot .ad-label{display:none;font-size:11px;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
@@ -270,7 +270,7 @@ body.has-result .torii,body.has-result .lead{display:none}
     <p class="count" id="count"></p>
   </div>
 
-  <div class="ad-slot" id="ad-result-1" aria-label="広告" hidden>
+  <div class="ad-slot" id="ad-start" aria-label="広告">
     <div class="ad-label">広告</div>
     <div class="ad-frame">
       <!-- admax -->
@@ -569,7 +569,6 @@ body.has-result .torii,body.has-result .lead{display:none}
     slip.classList.remove("show"); void slip.offsetWidth; slip.classList.add("show");
     subActions.classList.add("show");
     nextTools.classList.add("show");
-    document.getElementById("ad-result-1").hidden = false;
     document.getElementById("ad-result-2").hidden = false;
     btn.textContent = "もう1回引く";
     ritual.textContent = f.name === "凶" ? "凶は木に結んで、引き直して大丈夫" : "良い一年になりますように";
@@ -593,6 +592,7 @@ body.has-result .torii,body.has-result .lead{display:none}
     slip.classList.remove("show");
     subActions.classList.remove("show");
     nextTools.classList.remove("show");
+    document.getElementById("ad-result-2").hidden = true;
     document.body.classList.remove("has-result");
     boxArea.style.display = "";
     ritual.textContent = "鈴を鳴らして、手を合わせて…";

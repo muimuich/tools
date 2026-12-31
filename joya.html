@@ -449,7 +449,7 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     </ul>
   </nav>
 
-  <div class="ad-slot" id="ad-start" aria-label="広告" hidden>
+  <div class="ad-slot" id="ad-start" aria-label="広告">
     <div class="ad-label">広告</div>
     <div class="ad-frame">
       <!-- admax -->
@@ -1101,7 +1101,7 @@ h1{font-family:"YuKyokasho","Hiragino Mincho ProN","Yu Mincho","Klee One",serif;
     actionsEl.classList.remove("show");
     nextEl.classList.remove("show");
     lastResult = null;
-    document.getElementById("ad-start").hidden = true;
+    document.getElementById("ad-start").hidden = false;
     document.getElementById("ad-result").hidden = true;
     zoneCenter = 50; placeZone(); phaseStart = performance.now();
     window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
