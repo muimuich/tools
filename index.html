@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>むいの道具置き場</title>
-<meta name="description" content="趣味で作った小さなWebツールの置き場です。おみくじ、除夜の鐘、初夢メーカー、お年玉ガチャ。">
+<meta name="description" content="趣味で作った小さなWebツールの置き場です。おみくじ、お年玉ガチャ、初夢メーカー、年越しジャンプ、年越しそば、除夜の鐘。">
 <meta property="og:title" content="むいの道具置き場">
 <meta property="og:description" content="趣味で作った小さなWebツールの置き場です。">
 <meta property="og:type" content="website">
@@ -93,6 +93,16 @@ h1{
   font-size:20px;font-weight:900;transform:rotate(3deg);
   box-shadow:inset 0 0 0 2px #e3c98a,3px 4px 0 rgba(90,25,18,.35);
 }
+
+/* 年越しそば: 丼と麺 */
+.tool.soba{background:#fff8ec;border:1px solid #e8d3ae;box-shadow:0 4px 14px rgba(150,110,50,.12)}
+.tool.soba .tool-name{color:#5b4326}
+.tool.soba .tool-desc{color:#96805f}
+.mark.soba{width:56px;height:56px;border-radius:0 0 28px 28px;background:#31456b;color:#fff3d6;font-size:19px;font-weight:800;align-items:flex-start;padding-top:8px;border-top:6px solid #e9c46a}
+/* 年越しジャンプ: 夜空 */
+.tool.jump{background:linear-gradient(160deg,#202a4d,#3a4a7d);color:#eef2ff;box-shadow:0 6px 18px rgba(32,42,77,.32)}
+.tool.jump .tool-desc{color:#b9c4e6}
+.mark.jump{color:#ffe9a8;font-size:30px;font-weight:900;transform:translateY(-6px)}
 .ad-slot{margin:0 auto;text-align:center;max-width:100%}
 .ad-slot:has(.ad-frame > :not(script)){margin:30px auto 4px}
 .ad-slot .ad-label{display:none;font-size:11px;letter-spacing:.12em;color:#9a8f7a;margin-bottom:6px}
@@ -109,44 +119,62 @@ footer a{color:#8a7f6d}
 <main class="wrap">
   <header>
     <h1>むいの道具置き場</h1>
-    <p class="lead">趣味で作った、小さなWebツールの置き場です。<br>年末年始に遊べるものを、新しい順に並べています。</p>
+    <p class="lead">趣味で作った、小さなWebツールの置き場です。<br>お正月に遊べるものを、上から並べています。</p>
   </header>
 
-  <h2 class="list-head">作ったもの<span class="count">4つ</span></h2>
+  <h2 class="list-head">作ったもの<span class="count">6つ</span></h2>
   <nav class="tools">
-    <a class="tool otoshidama" href="otoshidama.html">
-      <span class="mark otoshidama" aria-hidden="true">福</span>
-      <span class="tool-body">
-        <span class="tool-meta"><span>No.04</span><span>2026.12.31</span><span class="new">NEW</span></span>
-        <span class="tool-name">お年玉ガチャ</span>
-        <span class="tool-desc">引っ張って開けると金額が出ます。</span>
-      </span>
-      <span class="arrow" aria-hidden="true">›</span>
-    </a>
-    <a class="tool hatsuyume" href="hatsuyume.html">
-      <span class="mark hatsuyume" aria-hidden="true"><span>夢</span></span>
-      <span class="tool-body">
-        <span class="tool-meta"><span>No.03</span><span>2026.12.31</span><span class="new">NEW</span></span>
-        <span class="tool-name">初夢メーカー</span>
-        <span class="tool-desc">スロットを止めて初夢を作ります。</span>
-      </span>
-      <span class="arrow" aria-hidden="true">›</span>
-    </a>
-    <a class="tool joya" href="joya.html">
-      <span class="mark joya" aria-hidden="true">鐘</span>
-      <span class="tool-body">
-        <span class="tool-meta"><span>No.02</span><span>2026.12.31</span><span class="new">NEW</span></span>
-        <span class="tool-name">除夜の鐘108回</span>
-        <span class="tool-desc">鐘を108回鳴らして煩悩を消します。</span>
-      </span>
-      <span class="arrow" aria-hidden="true">›</span>
-    </a>
     <a class="tool omikuji" href="omikuji.html">
       <span class="mark omikuji" aria-hidden="true">籤</span>
       <span class="tool-body">
         <span class="tool-meta"><span>No.01</span><span>2026.12.31</span></span>
         <span class="tool-name">おみくじガチャ</span>
         <span class="tool-desc">籤を引いて、項目ごとの運勢を見ます。</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="tool otoshidama" href="otoshidama.html">
+      <span class="mark otoshidama" aria-hidden="true">福</span>
+      <span class="tool-body">
+        <span class="tool-meta"><span>No.04</span><span>2026.12.31</span></span>
+        <span class="tool-name">お年玉ガチャ</span>
+        <span class="tool-desc">親戚の家のドアを開けると、集まった人数で金額が決まります。</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="tool hatsuyume" href="hatsuyume.html">
+      <span class="mark hatsuyume" aria-hidden="true"><span>夢</span></span>
+      <span class="tool-body">
+        <span class="tool-meta"><span>No.03</span><span>2026.12.31</span></span>
+        <span class="tool-name">初夢メーカー</span>
+        <span class="tool-desc">スロットを止めて初夢を作ります。</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="tool jump" href="jump.html">
+      <span class="mark jump" aria-hidden="true">↑</span>
+      <span class="tool-body">
+        <span class="tool-meta"><span>No.06</span><span>2026.12.31</span><span class="new">NEW</span></span>
+        <span class="tool-name">年越しジャンプ</span>
+        <span class="tool-desc">0時ちょうど、地球にいるな。目押しで跳ぶ。</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="tool soba" href="soba.html">
+      <span class="mark soba" aria-hidden="true">麺</span>
+      <span class="tool-body">
+        <span class="tool-meta"><span>No.05</span><span>2026.12.31</span><span class="new">NEW</span></span>
+        <span class="tool-name">年内に啜り切れ</span>
+        <span class="tool-desc">長押しで啜る。むせる前に離す、15秒勝負。</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="tool joya" href="joya.html">
+      <span class="mark joya" aria-hidden="true">鐘</span>
+      <span class="tool-body">
+        <span class="tool-meta"><span>No.02</span><span>2026.12.31</span></span>
+        <span class="tool-name">除夜の鐘108回</span>
+        <span class="tool-desc">鐘を108回鳴らして煩悩を消します。</span>
       </span>
       <span class="arrow" aria-hidden="true">›</span>
     </a>
