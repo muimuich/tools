@@ -49,14 +49,69 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
 
 /* ---- スロット ---- */
 .slot{margin:26px auto 0;max-width:460px;background:var(--card);
-  border:2px solid rgba(255,255,255,.9);border-radius:28px;padding:20px 16px 16px;
+  border:2px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 16px 16px;
   box-shadow:0 16px 40px rgba(120,90,180,.18)}
+.hint{margin:0;text-align:center;font-size:16px;font-weight:800;color:#5a4a7e;
+  line-height:1.55;min-height:1.55em}
+.hint b{color:var(--pink);white-space:nowrap}
+/* 進み具合：いま何番目を止める番か */
+.progress{display:flex;gap:8px;margin:14px 0 12px}
+.prog{flex:1;min-width:0;text-align:center;font-size:12.5px;font-weight:800;
+  padding:7px 2px;border-radius:999px;background:rgba(255,255,255,.55);
+  color:#b3a6cc;border:2px dashed #ddd2ef;transition:all .2s ease}
+.prog .num{display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;
+  background:#e4dcf5;color:#8d7fa8;font-size:11px;margin-right:3px;vertical-align:-3px}
+.prog.now{color:#fff;border-style:solid;transform:scale(1.05)}
+.prog.now .num{background:rgba(255,255,255,.9)}
+.prog:nth-child(1).now{background:var(--pink);border-color:var(--pink)}
+.prog:nth-child(1).now .num{color:var(--pink)}
+.prog:nth-child(2).now{background:var(--lav);border-color:var(--lav)}
+.prog:nth-child(2).now .num{color:var(--lav)}
+.prog:nth-child(3).now{background:var(--mint);border-color:var(--mint)}
+.prog:nth-child(3).now .num{color:var(--mint)}
+.prog.done{border-style:solid;background:#fff}
+.prog:nth-child(1).done{color:#c24a7c;border-color:var(--pink)}
+.prog:nth-child(2).done{color:#6557b8;border-color:var(--lav)}
+.prog:nth-child(3).done{color:#1f7d5a;border-color:var(--mint)}
+.prog.done .num{color:#fff}
+.prog:nth-child(1).done .num{background:#c24a7c}
+.prog:nth-child(2).done .num{background:#6557b8}
+.prog:nth-child(3).done .num{background:#1f7d5a}
 .reels{display:flex;gap:10px}
-.reel{flex:1;min-width:0;height:122px;border:3px solid transparent;border-radius:20px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  padding:8px 2px;text-align:center;font-family:inherit;color:var(--ink);
+.reel{flex:1;min-width:0;height:152px;border:3px solid transparent;border-radius:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  padding:10px 2px 8px;text-align:center;font-family:inherit;color:var(--ink);
   cursor:default;position:relative;touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent}
+  -webkit-tap-highlight-color:transparent;transition:opacity .2s ease,box-shadow .2s ease}
+.reel:disabled{opacity:1;color:var(--ink)}
+.reel .role{font-size:11.5px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.85);
+  border-radius:999px;padding:3px 9px;white-space:nowrap}
+.reel:nth-child(1) .role{color:#c24a7c}
+.reel:nth-child(2) .role{color:#6557b8}
+.reel:nth-child(3) .role{color:#1f7d5a}
+.reel .status{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--muted);
+  border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.55);white-space:nowrap}
+.reel .rare-badge{position:absolute;top:7px;right:7px;font-size:10.5px;font-weight:800;
+  color:#8a6a1d;background:linear-gradient(180deg,#ffe9a8,#ffd968);border:1.5px solid #e8b93e;
+  border-radius:999px;padding:2px 8px;display:none;z-index:1}
+.reel.spinning.has-rare .rare-badge{display:block;animation:rarePulse .5s ease-in-out infinite alternate}
+@keyframes rarePulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+.reel.is-next{box-shadow:0 0 0 3px #fff,0 10px 24px rgba(120,90,180,.28)}
+.reel:nth-child(1).is-next{border-color:var(--pink)}
+.reel:nth-child(2).is-next{border-color:var(--lav)}
+.reel:nth-child(3).is-next{border-color:var(--mint)}
+.reel.is-next .status{color:#fff}
+.reel:nth-child(1).is-next .status{background:var(--pink)}
+.reel:nth-child(2).is-next .status{background:var(--lav)}
+.reel:nth-child(3).is-next .status{background:var(--mint)}
+.reel.waiting{opacity:.62}
+.reel.rare-now{border-color:#e8b93e!important;
+  box-shadow:0 0 0 3px #fff,0 0 22px rgba(240,199,94,.95)}
+.reel.settled-rare{border-color:#e8b93e!important;background:linear-gradient(180deg,#fff7e0,#ffedb8)}
+.reel.settled .status{background:#fff}
+.reel:nth-child(1).settled .status{color:#c24a7c}
+.reel:nth-child(2).settled .status{color:#6557b8}
+.reel:nth-child(3).settled .status{color:#1f7d5a}
 .reel:nth-child(1){background:var(--pink-soft)}
 .reel:nth-child(2){background:var(--lav-soft)}
 .reel:nth-child(3){background:var(--mint-soft)}
@@ -68,8 +123,8 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
 .reel:nth-child(1) .check{color:var(--pink)}
 .reel:nth-child(2) .check{color:var(--lav)}
 .reel:nth-child(3) .check{color:var(--mint)}
-.reel.spinning{cursor:pointer;animation:bob .45s ease-in-out infinite alternate}
 .reel.spinning .word{filter:blur(.6px)}
+.reel.is-next.spinning{cursor:pointer;animation:bob .45s ease-in-out infinite alternate}
 .reel.settled{animation:pop .35s ease}
 .reel.settled .check{display:block}
 .reel:nth-child(1).settled{border-color:var(--pink)}
@@ -78,18 +133,47 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 @keyframes pop{0%{transform:scale(1.07)}100%{transform:scale(1)}}
 .stops{display:flex;gap:10px;margin-top:12px}
-.stop-btn{flex:1;min-width:0;font-family:inherit;font-size:15px;font-weight:800;
-  padding:13px 0;border-radius:999px;border:2.5px solid;background:#fff;cursor:pointer;
+.stop-btn{flex:1;min-width:0;font-family:inherit;font-size:13px;font-weight:800;line-height:1.45;
+  white-space:pre-line;padding:9px 2px;border-radius:18px;border:2.5px solid;background:#fff;cursor:pointer;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-  transition:transform .12s ease,opacity .12s ease}
+  transition:transform .12s ease,opacity .12s ease,background .12s ease}
 .stop-btn:nth-child(1){border-color:var(--pink);color:var(--pink)}
 .stop-btn:nth-child(2){border-color:var(--lav);color:var(--lav)}
 .stop-btn:nth-child(3){border-color:var(--mint);color:var(--mint)}
 .stop-btn:not(:disabled):hover{transform:translateY(-2px)}
 .stop-btn:not(:disabled):active{transform:scale(.96)}
-.stop-btn:disabled{opacity:.38;cursor:default}
-.hint{margin-top:16px;text-align:center;font-size:15px;font-weight:800;color:#5a4a7e;min-height:1.5em}
-.slot-note{margin-top:4px;text-align:center;font-size:11.5px;color:var(--muted);font-weight:600}
+.stop-btn:disabled{opacity:.45;cursor:default}
+.stop-btn.is-next{color:#fff;font-size:14.5px;animation:btnPulse .7s ease-in-out infinite alternate}
+.stop-btn:nth-child(1).is-next{background:var(--pink);box-shadow:0 8px 20px rgba(229,107,154,.45)}
+.stop-btn:nth-child(2).is-next{background:var(--lav);box-shadow:0 8px 20px rgba(139,127,212,.45)}
+.stop-btn:nth-child(3).is-next{background:var(--mint);box-shadow:0 8px 20px rgba(47,158,116,.45)}
+.stop-btn.is-next.rare-ready{background:linear-gradient(180deg,#f5c542,#e8a93e)!important;
+  border-color:#d99a26;box-shadow:0 8px 24px rgba(232,185,62,.65)}
+@keyframes btnPulse{from{transform:scale(1)}to{transform:scale(1.045)}}
+.stop-btn.done{opacity:.9;background:rgba(255,255,255,.75)}
+/* 夢の文プレビュー：止めた言葉がここに入っていく */
+.preview{margin-top:16px;background:rgba(255,255,255,.65);border:2px dashed #ddd2ef;
+  border-radius:18px;padding:12px 16px 14px}
+.preview-label{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--muted)}
+.preview-text{margin-top:7px;font-size:15.5px;font-weight:700;line-height:2;color:#6a5a8c}
+.pv{border-radius:8px;padding:2px 7px;white-space:normal;transition:background .2s ease,color .2s ease;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pv-0{background:var(--pink-soft);color:#c98aa9}
+.pv-1{background:var(--lav-soft);color:#9a8fc9}
+.pv-2{background:var(--mint-soft);color:#7db8a0}
+.pv.now{outline:2.5px solid currentColor;outline-offset:1px}
+.pv.filled{font-weight:800}
+.pv-0.filled{color:#a83a68}.pv-1.filled{color:#4f439c}.pv-2.filled{color:#166b4c}
+.pv.just-filled{animation:pvPop .6s ease}
+@keyframes pvPop{0%{filter:brightness(1.35) saturate(1.6)}100%{filter:none}}
+/* レア・組み合わせのお知らせ */
+.banner{margin-top:12px;min-height:46px;display:flex;align-items:center;justify-content:center;
+  text-align:center;font-size:13px;font-weight:700;line-height:1.65;color:var(--muted);
+  border-radius:14px;padding:8px 14px;background:rgba(255,255,255,.45)}
+.banner.rare{background:linear-gradient(180deg,#fff3cf,#ffe9a8);color:#7a5c12;
+  border:2px solid #f0c75e;font-weight:800;animation:pop .4s ease}
+.slot-note{margin-top:10px;text-align:center;font-size:11.5px;color:var(--muted);
+  font-weight:600;line-height:1.75}
 
 /* ---- 夢日記カード ---- */
 .result{display:none;margin:26px auto 0;max-width:460px}
@@ -108,6 +192,9 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
 .combo span:nth-child(1){background:var(--pink-soft);color:#c24a7c}
 .combo span:nth-child(2){background:var(--lav-soft);color:#6557b8}
 .combo span:nth-child(3){background:var(--mint-soft);color:#1f7d5a}
+.verdict{margin-top:14px;background:rgba(255,255,255,.72);border-radius:12px;
+  padding:10px 14px;font-size:14.5px;font-weight:800;line-height:1.7;color:#5a4a7e}
+.verdict b{color:var(--pink)}
 .dream{margin-top:14px;font-size:16.5px;font-weight:600;line-height:32px;color:#54466e}
 .new-get{display:none;margin-top:14px;background:var(--mint-soft);color:#1f7d5a;
   font-size:13px;font-weight:800;border-radius:12px;padding:10px 14px;text-align:center}
@@ -140,6 +227,19 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
   display:inline-flex;align-items:center;touch-action:manipulation}
 .btn-sub.ghost{background:rgba(255,255,255,.8);color:var(--ink);border-color:#cbbde6}
 .count{margin-top:16px;text-align:center;font-size:12.5px;color:var(--muted);font-weight:700;min-height:1em}
+/* ---- 結果のあとの導線 ---- */
+.next-tools{margin:26px auto 0;max-width:460px}
+.next-tools[hidden]{display:none}
+.next-label{text-align:center;font-size:13px;font-weight:800;letter-spacing:.14em;color:#6a5a8c}
+.next-links{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.next-links a{display:block;background:rgba(255,255,255,.78);
+  border:2px solid rgba(255,255,255,.9);border-radius:18px;padding:14px 14px 12px;
+  text-decoration:none;color:var(--ink);box-shadow:0 8px 22px rgba(120,90,180,.12);
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.next-links a:active{transform:scale(.98)}
+.next-links .next-name{display:block;font-size:15px;font-weight:800;line-height:1.45}
+.next-links .next-desc{display:block;margin-top:3px;font-size:11.5px;font-weight:600;
+  line-height:1.55;color:var(--muted)}
 .collection{margin:26px auto 0;max-width:460px;background:var(--card);
   border:2px solid rgba(255,255,255,.9);border-radius:24px;padding:18px 18px 16px;text-align:center;
   box-shadow:0 10px 28px rgba(120,90,180,.13)}
@@ -151,6 +251,8 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
 .col-chip .name{display:block;font-size:15px;font-weight:800}
 .col-chip .sub{display:block;margin-top:2px;font-size:10.5px;font-weight:700;letter-spacing:.08em}
 .col-chip.got{background:#fff7e0;border:2px solid #f0c75e;color:#8a6a1d}
+.col-chip.just-got{animation:colPop .8s ease 2;box-shadow:0 0 0 3px #ffe9a8,0 8px 20px rgba(240,199,94,.55)}
+@keyframes colPop{0%,100%{transform:scale(1)}40%{transform:scale(1.16) rotate(-2deg)}}
 .collection p{margin-top:12px;font-size:12px;color:var(--muted);font-weight:600;line-height:1.7}
 .note{margin-top:32px;text-align:center;font-size:12px;color:var(--muted);font-weight:600;line-height:1.9}
 .ad-slot{margin:0 auto;text-align:center;max-width:100%}
@@ -160,12 +262,15 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
 .ad-slot .ad-frame{display:flex;justify-content:center;max-width:100%;overflow:hidden}
 .ad-slot .ad-frame > *{max-width:100%}
 @media (max-width:380px){
-  h1{font-size:33px}.reel{height:112px}.reel .word{font-size:19px}.reel .word.long{font-size:15.5px}
+  h1{font-size:33px}.reel{height:144px}.reel .word{font-size:19px}.reel .word.long{font-size:15.5px}
+  .prog{font-size:11.5px}.preview-text{font-size:14.5px}
   .diary-title{font-size:24px;padding-right:88px}.stamp{width:82px;height:82px}
   .col-chip{width:64px}
 }
 @media (prefers-reduced-motion:reduce){
-  .moon,.star,.cloud,.reel.spinning,.reel.settled,.result.show{animation:none}
+  .moon,.star,.cloud,.reel.is-next.spinning,.reel.settled,.result.show,
+  .reel.spinning.has-rare .rare-badge,.stop-btn.is-next,.pv.just-filled,
+  .banner.rare,.col-chip.just-got{animation:none}
   .reel.spinning .word{filter:none}
   .btn,.stop-btn{transition:none}
 }
@@ -194,29 +299,45 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
     <h1>初夢メーカー</h1>
     <p class="lead">3つのリールを好きなところで止めると、<br>今年の初夢と夢日記ができあがります。</p>
     <div class="steps" aria-hidden="true">
-      <span><b>1</b> 回す</span><span><b>2</b> タップして止める</span><span><b>3</b> 夢日記完成</span>
+      <span><b>1</b> 回す</span><span><b>2</b> 左から順に止める</span><span><b>3</b> 夢日記完成</span>
     </div>
   </header>
 
   <section class="slot" aria-label="初夢スロット">
+    <p class="hint" id="hint" aria-live="polite">下の「初夢を作る」を押してね</p>
+    <div class="progress" aria-hidden="true">
+      <span class="prog" id="prog-0"><span class="num">1</span>なにが</span>
+      <span class="prog" id="prog-1"><span class="num">2</span>どこで</span>
+      <span class="prog" id="prog-2"><span class="num">3</span>どうなる</span>
+    </div>
     <div class="reels">
       <button class="reel" id="reel-0" type="button" disabled aria-label="1つ目のリール（なにが）">
-        <span class="check" aria-hidden="true">✓</span><span class="word">？</span><span class="sub">なにが</span>
+        <span class="role">① なにが</span><span class="rare-badge" aria-hidden="true">★レア</span>
+        <span class="check" aria-hidden="true">✓</span><span class="word">？</span>
+        <span class="sub">まだ回してないよ</span><span class="status">待機中</span>
       </button>
       <button class="reel" id="reel-1" type="button" disabled aria-label="2つ目のリール（どこで）">
-        <span class="check" aria-hidden="true">✓</span><span class="word">？</span><span class="sub">どこで</span>
+        <span class="role">② どこで</span><span class="rare-badge" aria-hidden="true">★レア</span>
+        <span class="check" aria-hidden="true">✓</span><span class="word">？</span>
+        <span class="sub">まだ回してないよ</span><span class="status">待機中</span>
       </button>
       <button class="reel" id="reel-2" type="button" disabled aria-label="3つ目のリール（どうなる）">
-        <span class="check" aria-hidden="true">✓</span><span class="word">？</span><span class="sub">どうなる</span>
+        <span class="role">③ どうなる</span><span class="rare-badge" aria-hidden="true">★レア</span>
+        <span class="check" aria-hidden="true">✓</span><span class="word">？</span>
+        <span class="sub">まだ回してないよ</span><span class="status">待機中</span>
       </button>
     </div>
     <div class="stops">
-      <button class="stop-btn" id="stop-0" type="button" disabled>止める</button>
-      <button class="stop-btn" id="stop-1" type="button" disabled>止める</button>
-      <button class="stop-btn" id="stop-2" type="button" disabled>止める</button>
+      <button class="stop-btn" id="stop-0" type="button" disabled>「なにが」を止める</button>
+      <button class="stop-btn" id="stop-1" type="button" disabled>「どこで」を止める</button>
+      <button class="stop-btn" id="stop-2" type="button" disabled>「どうなる」を止める</button>
     </div>
-    <p class="hint" id="hint">「初夢を作る」を押してね</p>
-    <p class="slot-note">一富士・二鷹・三茄子はレア。狙って止めてみてね。止め忘れても、しばらくすると自動で止まります。</p>
+    <div class="preview" aria-label="できあがり途中の夢の文">
+      <p class="preview-label">夢の文（止めた言葉がここに入るよ）</p>
+      <p class="preview-text"><span class="pv pv-0" id="pv-0">（なにが）</span>、<span class="pv pv-1" id="pv-1">（どこで）</span>夢。<span class="pv pv-2" id="pv-2">（どうなる）</span></p>
+    </div>
+    <p class="banner" id="banner" aria-live="polite">★レアな言葉が出たら、ここでお知らせするよ</p>
+    <p class="slot-note">リールは左から順に止めるよ。<br>金色に光ったら★レア表示中！止め忘れても、<br>10秒たつと左から自動で止まります。</p>
   </section>
 
   <section class="result" id="result" aria-live="polite">
@@ -225,6 +346,7 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
       <p class="diary-label">夢の称号</p>
       <p class="diary-title" id="diary-title"></p>
       <div class="combo" id="combo"></div>
+      <p class="verdict" id="verdict"></p>
       <p class="dream" id="dream"></p>
       <p class="new-get" id="new-get"></p>
       <p class="engi-note" id="engi-note"></p>
@@ -243,6 +365,28 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
     </div>
   </div>
   <p class="count" id="count"></p>
+
+  <nav class="next-tools" id="next-tools" aria-label="次の作品" hidden>
+    <p class="next-label">次はこれ</p>
+    <div class="next-links">
+      <a href="omikuji.html">
+        <span class="next-name">おみくじガチャ</span>
+        <span class="next-desc">今年の運勢を引く</span>
+      </a>
+      <a href="joya.html">
+        <span class="next-name">除夜の鐘108回</span>
+        <span class="next-desc">煩悩をひとつずつ消す</span>
+      </a>
+      <a href="otoshidama.html">
+        <span class="next-name">お年玉ガチャ</span>
+        <span class="next-desc">親戚の家を回ってみる</span>
+      </a>
+      <a href="index.html">
+        <span class="next-name">一覧へ戻る</span>
+        <span class="next-desc">ほかの道具を見る</span>
+      </a>
+    </div>
+  </nav>
 
   <section class="collection" aria-label="縁起物コレクション">
     <h2>縁起物コレクション <b id="col-count">0/5</b></h2>
@@ -344,18 +488,30 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
     {label:"白蛇", sub:"金運"}
   ];
   var CATS = ["なにが","どこで","どうなる"];
+  var NUMS = ["①","②","③"];
+  /* ★レア扱いする言葉（なにが は縁起物コレクションと連動） */
+  var RARE = [
+    {"富士山":1,"鷹":1,"茄子":1,"宝船":1,"白蛇":1},
+    {"雲の上":1,"神社":1},
+    {"朝日":1,"虹":1,"宝物":1}
+  ];
+  function isRare(i, item){ return !!(item && RARE[i][item.label]); }
 
   var reels = [0,1,2].map(function(i){ return document.getElementById("reel-" + i); });
   var stopBtns = [0,1,2].map(function(i){ return document.getElementById("stop-" + i); });
+  var progs = [0,1,2].map(function(i){ return document.getElementById("prog-" + i); });
+  var pvs = [0,1,2].map(function(i){ return document.getElementById("pv-" + i); });
+  var bannerEl = document.getElementById("banner");
   var btn = document.getElementById("btn-spin");
   var hintEl = document.getElementById("hint");
   var resultEl = document.getElementById("result");
   var subActions = document.getElementById("sub-actions");
+  var nextTools = document.getElementById("next-tools");
   var shareEl = document.getElementById("btn-share");
   var countEl = document.getElementById("count");
   var pools = [WHO, WHERE, END];
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var SPEEDS = reduced ? [230,230,230] : [115,135,155]; /* 後ろのリールほど少しゆっくり＝狙いやすい */
+  var SPEEDS = reduced ? [280,280,280] : [175,195,215]; /* 言葉が読めて、★レアを狙える速さ */
   var AUTO_STOP_MS = 10000;
 
   /* ---- 保存（回数・最高点・コレクション） ---- */
@@ -368,7 +524,8 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
     try { localStorage.setItem("hatsuyume-v1", JSON.stringify(saved)); } catch(e){}
   }
 
-  var spinning = false, stopped = [true,true,true], currentItems = [null,null,null];
+  var spinning = false, phase = "idle"; /* idle / spinning / done */
+  var stopped = [true,true,true], currentItems = [null,null,null];
   var timers = [null,null,null], autoTimer = null, autoStagger = [];
   var current = null;
 
@@ -376,7 +533,66 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
     var word = reels[i].querySelector(".word");
     word.textContent = item.label;
     word.classList.toggle("long", item.label.length >= 5);
-    reels[i].querySelector(".sub").textContent = item.sub || CATS[i];
+    /* 役割（なにが等）は上のラベルで常時表示。ここは言葉のひとこと説明 */
+    reels[i].querySelector(".sub").textContent = item.sub || "　";
+    var rare = isRare(i, item);
+    reels[i].classList.toggle("has-rare", rare);
+    reels[i].classList.toggle("rare-now", rare && phase === "spinning" && !stopped[i] && nextIndex() === i);
+    stopBtns[i].classList.toggle("rare-ready", rare && phase === "spinning" && !stopped[i] && nextIndex() === i);
+  }
+  function nextIndex(){
+    for (var i = 0; i < 3; i++) if (!stopped[i]) return i;
+    return -1;
+  }
+  function showBanner(text, rare){
+    bannerEl.textContent = text;
+    bannerEl.classList.toggle("rare", !!rare);
+  }
+  /* いま何が起きていて、次に何をすればいいかを画面全体で伝える */
+  function renderState(){
+    var next = phase === "spinning" ? nextIndex() : -1;
+    for (var i = 0; i < 3; i++){
+      var done = phase !== "idle" && stopped[i];
+      var isNext = i === next;
+      progs[i].className = "prog" + (done ? " done" : isNext ? " now" : "");
+      progs[i].innerHTML = '<span class="num">' + (done ? "✓" : i + 1) + "</span>" + CATS[i];
+
+      reels[i].classList.toggle("is-next", isNext);
+      reels[i].classList.toggle("waiting", phase === "spinning" && !stopped[i] && !isNext);
+      reels[i].disabled = !isNext;
+      reels[i].setAttribute("aria-label",
+        (i + 1) + "つ目のリール（" + CATS[i] + "）" +
+        (done ? "：" + currentItems[i].label + "で決まった" :
+         isNext ? "：回転中。タップで止まる" :
+         phase === "spinning" ? "：回転中。順番待ち" : "：待機中"));
+      reels[i].querySelector(".status").textContent =
+        done ? "✓ 決まった" :
+        isNext ? "▶ 次はここ！" :
+        phase === "spinning" ? "回転中・順番待ち" : "待機中";
+      if (!done && currentItems[i]) setReel(i, currentItems[i]);
+
+      stopBtns[i].classList.toggle("is-next", isNext);
+      stopBtns[i].classList.toggle("done", done);
+      stopBtns[i].disabled = !isNext;
+      stopBtns[i].textContent =
+        done ? "✓ 止まった\n「" + CATS[i] + "」" :
+        isNext ? "「" + CATS[i] + "」\nを止める！" :
+        phase === "spinning" ? "順番待ち\n「" + CATS[i] + "」" :
+        "「" + CATS[i] + "」を止める";
+
+      if (!done){
+        pvs[i].className = "pv pv-" + i + (isNext ? " now" : "");
+        pvs[i].textContent = isNext ? "？？？ 回転中" : "（" + CATS[i] + "）";
+      }
+    }
+    if (phase === "idle"){
+      hintEl.textContent = "下の「初夢を作る」を押してね";
+    } else if (phase === "spinning" && next >= 0){
+      hintEl.innerHTML = NUMS[next] + "「" + CATS[next] + "」が回転中。" +
+        "好きな言葉で<b>止めてね</b>";
+    } else if (phase === "done"){
+      hintEl.textContent = "3つそろった！下の夢日記を見てね";
+    }
   }
   /* weight の分だけ並べた列をシャッフルして回す。出やすいものほど頻繁に通り過ぎる */
   function buildSequence(pool){
@@ -388,13 +604,14 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
     }
     return seq;
   }
-  function renderCollection(){
+  function renderCollection(justGotLabel){
     var wrap = document.getElementById("col-chips");
     wrap.innerHTML = "";
     COLLECTION.forEach(function(c){
       var got = saved.collected.indexOf(c.label) >= 0;
       var chip = document.createElement("div");
-      chip.className = "col-chip" + (got ? " got" : "");
+      chip.className = "col-chip" + (got ? " got" : "") +
+        (c.label === justGotLabel ? " just-got" : "");
       chip.innerHTML = '<span class="name"></span><span class="sub"></span>';
       chip.querySelector(".name").textContent = got ? c.label : "？？？";
       chip.querySelector(".sub").textContent = c.sub;
@@ -412,29 +629,30 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
   function spin(){
     if (spinning) return;
     spinning = true;
+    phase = "spinning";
     btn.disabled = true;
-    btn.textContent = "回転中…";
+    btn.textContent = "回転中… 左から止めてね";
     resultEl.classList.remove("show");
     subActions.classList.remove("show");
-    hintEl.textContent = "止めたいところで、リールをタップ！";
+    nextTools.hidden = true;
     stopped = [false,false,false];
+    showBanner("★レアな言葉が出たら、ここでお知らせするよ", false);
 
     pools.forEach(function(pool, i){
       var seq = buildSequence(pool);
       var idx = Math.floor(Math.random() * seq.length);
       currentItems[i] = seq[idx];
-      setReel(i, currentItems[i]);
-      reels[i].classList.remove("settled");
+      reels[i].classList.remove("settled", "settled-rare");
       reels[i].classList.add("spinning");
-      reels[i].disabled = false;
-      stopBtns[i].disabled = false;
-      stopBtns[i].textContent = "止める";
+      reels[i].querySelector(".check").textContent = "✓";
+      setReel(i, currentItems[i]);
       timers[i] = setInterval(function(){
         idx = (idx + 1) % seq.length;
         currentItems[i] = seq[idx];
         setReel(i, currentItems[i]);
       }, SPEEDS[i]);
     });
+    renderState();
 
     /* 放置しても詰まらないよう、一定時間で残りを順に自動停止 */
     clearTimeout(autoTimer);
@@ -447,25 +665,69 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
     }, AUTO_STOP_MS);
   }
 
+  /* 止まった瞬間のお知らせ（レア／組み合わせ／次にやること） */
+  function announceStop(i){
+    var item = currentItems[i];
+    var rare = isRare(i, item);
+    var rareCount = [0,1,2].filter(function(k){
+      return stopped[k] && isRare(k, currentItems[k]);
+    }).length;
+    var special = null;
+    if (i === 1){
+      SPECIAL_TITLES.forEach(function(s){
+        if (!special && s[0] === currentItems[0].label && s[1] === item.label) special = s[2];
+      });
+    } else if (i === 2){
+      SPECIAL_TITLES.forEach(function(s){
+        if (!special && s[0] === currentItems[0].label &&
+            (s[1] === currentItems[1].label || s[1] === item.label)) special = s[2];
+      });
+    }
+    if (i === 0 && rare){
+      var already = saved.collected.indexOf(item.label) >= 0;
+      showBanner("★レア！「" + item.label + "（" + item.sub + "）」が出た！" +
+        (already ? "縁起物コレクション済みだよ" :
+                   "夢日記ができたら縁起物コレクションに追加されるよ"), true);
+    } else if (special && i === 2){
+      showBanner("★組み合わせがそろった！夢の称号は「" + special + "」", true);
+    } else if (special){
+      showBanner("★組み合わせが近づいた！称号「" + special + "」の気配…", true);
+    } else if (rareCount >= 2){
+      showBanner("★レアが" + rareCount + "つそろった！かなり縁起がいい夢になりそう", true);
+    } else if (rare){
+      showBanner("★レアな「" + CATS[i] + "」！「" + item.label + "」で止まった！", true);
+    } else if (i < 2){
+      showBanner("「" + item.label + "」で決まった。次は" + NUMS[i + 1] +
+        "「" + CATS[i + 1] + "」だよ", false);
+    } else {
+      showBanner("「" + item.label + "」で決まった。夢の文が完成！", false);
+    }
+  }
+
   function stopReel(i){
-    if (!spinning || stopped[i]) return;
+    if (!spinning || stopped[i] || i !== nextIndex()) return; /* 左から順に止める */
     stopped[i] = true;
     clearInterval(timers[i]); timers[i] = null;
-    reels[i].classList.remove("spinning");
+    reels[i].classList.remove("spinning", "rare-now");
     reels[i].classList.add("settled");
-    reels[i].disabled = true;
-    stopBtns[i].disabled = true;
-    stopBtns[i].textContent = "止まった ✓";
-    if (navigator.vibrate) navigator.vibrate(15);
+    if (isRare(i, currentItems[i])){
+      reels[i].classList.add("settled-rare");
+      reels[i].querySelector(".check").textContent = "★";
+    }
+    stopBtns[i].classList.remove("rare-ready");
+    if (navigator.vibrate) navigator.vibrate(isRare(i, currentItems[i]) ? [20,40,20] : 15);
 
-    var rest = stopped.filter(function(s){ return !s; }).length;
-    if (rest > 0){
-      hintEl.textContent = "あと" + rest + "つ！";
-    } else {
+    /* 止めた言葉が、夢の文の該当箇所へ入る */
+    pvs[i].className = "pv pv-" + i + " filled just-filled";
+    pvs[i].textContent = currentItems[i].text;
+
+    announceStop(i);
+    renderState();
+
+    if (nextIndex() < 0){
       clearTimeout(autoTimer);
       autoStagger.forEach(clearTimeout); autoStagger = [];
-      hintEl.textContent = "夢日記ができました";
-      setTimeout(showResult, reduced ? 60 : 380);
+      setTimeout(showResult, reduced ? 60 : 520);
     }
   }
 
@@ -479,6 +741,7 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
 
   function showResult(){
     spinning = false;
+    phase = "done";
     var chosen = currentItems.slice();
     var labels = chosen.map(function(c){ return c.label; });
     var score = Math.min(100, chosen[0].score + chosen[1].score + chosen[2].score);
@@ -506,6 +769,8 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
     labels.forEach(function(l){
       var s = document.createElement("span"); s.textContent = l; combo.appendChild(s);
     });
+    document.getElementById("verdict").innerHTML =
+      "今年の初夢は「" + title + "」で、縁起度は<b>" + score + "点（" + rankInfo.rank + "）</b>です。";
     document.getElementById("dream").textContent = dream;
     var newGet = document.getElementById("new-get");
     if (isNew){
@@ -522,10 +787,13 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
 
     resultEl.classList.add("show");
     subActions.classList.add("show");
+    nextTools.hidden = false;
     btn.textContent = "もう一度作る";
     btn.disabled = false;
+    renderState();
     renderCount();
-    renderCollection();
+    renderCollection(isNew ? labels[0] : null);
+    resultEl.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
     document.getElementById("ad-start").hidden = true;
     document.getElementById("ad-result").hidden = false;
 
@@ -657,6 +925,7 @@ h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:#4a3a6e;
 
   renderCount();
   renderCollection();
+  renderState();
 })();
 </script>
 </body>

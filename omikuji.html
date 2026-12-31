@@ -135,6 +135,10 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
 }
 .fortune.daiki{color:var(--shu)}
 .fortune.kyo{color:#4A4238}
+.fortune-title{
+  font-family:var(--font-serif);font-size:15px;font-weight:700;letter-spacing:.08em;
+  color:var(--shu-dark);margin-bottom:var(--space-3);
+}
 .waka{
   font-family:var(--font-serif);font-size:15px;line-height:2.1;letter-spacing:.06em;
   padding:var(--space-3) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
@@ -171,7 +175,26 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
 }
 .btn-sub:hover{transform:translateY(-2px)}
 .btn-sub.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.count{font-size:12px;color:var(--muted);letter-spacing:.08em;min-height:1em}
+.count{font-size:13px;color:var(--muted);letter-spacing:.08em;min-height:1em}
+.count b{color:var(--ink);font-size:15px}
+
+/* next tools */
+.next-tools{display:none;width:100%;max-width:360px;margin:var(--space-8) auto 0;text-align:left}
+.next-tools.show{display:block}
+.next-tools h2{
+  font-family:var(--font-serif);font-size:14px;font-weight:700;letter-spacing:.25em;
+  color:var(--muted);margin-bottom:var(--space-2);
+}
+.next-link{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 4px;border-top:1px solid var(--line);
+  color:var(--ink);text-decoration:none;
+}
+.next-link:last-child{border-bottom:1px solid var(--line)}
+.next-link .next-name{font-family:var(--font-serif);font-size:16px;font-weight:700;letter-spacing:.04em}
+.next-link .next-desc{display:block;font-family:var(--font-sans);font-size:12px;font-weight:400;color:var(--muted);margin-top:2px;letter-spacing:0}
+.next-link .next-arrow{flex:none;color:var(--shu);font-size:18px;line-height:1}
+.next-link:hover .next-name{color:var(--shu-dark)}
 .note{margin-top:var(--space-6);text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
 
 /* AdMax */
@@ -228,6 +251,7 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     <article class="slip" id="slip">
       <p class="slip-head"><span class="no" id="slip-no">第一番</span><span>二〇二七年 運勢</span></p>
       <p class="fortune" id="fortune">大吉</p>
+      <p class="fortune-title" id="fortune-title"></p>
       <p class="waka"><span id="waka"></span><span class="yomi" id="waka-yomi"></span></p>
       <p class="fortune-msg" id="fortune-msg"></p>
       <dl class="cats" id="cats"></dl>
@@ -247,6 +271,26 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     </div>
     <p class="count" id="count"></p>
   </div>
+
+  <nav class="next-tools" id="next-tools" aria-label="次はこれ">
+    <h2>次はこれ</h2>
+    <a class="next-link" href="joya.html">
+      <span><span class="next-name">除夜の鐘108回</span><span class="next-desc">煩悩をひとつずつ消していく</span></span>
+      <span class="next-arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="next-link" href="hatsuyume.html">
+      <span><span class="next-name">初夢メーカー</span><span class="next-desc">リールを止めて、今年の初夢を作ろう</span></span>
+      <span class="next-arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="next-link" href="otoshidama.html">
+      <span><span class="next-name">お年玉ガチャ</span><span class="next-desc">親戚の家を回ってみよう</span></span>
+      <span class="next-arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="next-link" href="index.html">
+      <span><span class="next-name">むいの道具置き場</span><span class="next-desc">ほかのツール一覧</span></span>
+      <span class="next-arrow" aria-hidden="true">›</span>
+    </a>
+  </nav>
 
   <div class="ad-slot" id="ad-start" aria-label="広告">
     <div class="ad-label">広告</div>
@@ -273,7 +317,7 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
   "use strict";
   var CAT_NAMES = ["願望","仕事","金運","恋愛","健康","学問","旅行","失物"];
   var FORTUNES = [
-    { name:"大吉", weight:15, cls:"daiki",
+    { name:"大吉", title:"2027年は、追い風に乗る年。", weight:15, cls:"daiki",
       waka:[["朝日さす 峰の松風 澄みわたり","あさひさす みねのまつかぜ すみわたり"],
             ["春の野に 花咲き満ちて 鳥歌う","はるののに はなさきみちて とりうたう"]],
       msgs:["何をやっても上手くいく年。迷ったら進む方を選んで。",
@@ -282,7 +326,7 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
             "実り多い。貯めるより回して増やす","良縁あり。素直な気持ちが届く",
             "すこぶる良い。新しい習慣が続く","集中力が冴える。難関も越えられる",
             "遠くへ行くほど吉。思い立ったら出発","すぐ見つかる。身近な場所を探して"] },
-    { name:"中吉", weight:20, cls:"",
+    { name:"中吉", title:"2027年は、続けたことが実る年。", weight:20, cls:"",
       waka:[["川の瀬に 玉磨かれて 光あり","かわのせに たまみがかれて ひかりあり"],
             ["若竹の 伸びゆく空に 雲晴れる","わかたけの のびゆくそらに くもはれる"]],
       msgs:["着実に実る年。続けてきたことが形になってくる。",
@@ -291,7 +335,7 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
             "堅実に増える。計画的な出費は吉","穏やかに深まる。焦らず育てて",
             "良好。睡眠を整えるとさらに良い","努力が実る。復習が効く",
             "近場の小旅行が吉","出てくる。諦めずに探して"] },
-    { name:"小吉", weight:20, cls:"",
+    { name:"小吉", title:"2027年は、小さな幸せが積み重なる年。", weight:20, cls:"",
       waka:[["野の花の 小さく咲きて 香り立つ","のはなの ちいさくさきて かおりたつ"],
             ["夕凪に 船は静かに 港着く","ゆうなぎに ふねはしずかに みなとつく"]],
       msgs:["小さな幸せが積み重なる年。日常を丁寧に。",
@@ -300,7 +344,7 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
             "小さな得が重なる。衝動買いは控えて","さりげない優しさが実る",
             "概ね良好。冷えに注意","コツコツが効く。毎日少しずつ",
             "日帰りが吉。無理な行程は避けて","思いがけない場所から出る"] },
-    { name:"吉", weight:25, cls:"",
+    { name:"吉", title:"2027年は、土台を固める年。", weight:25, cls:"",
       waka:[["里の秋 稲穂ゆれて 実りあり","さとのあき いなほゆれて みのりあり"],
             ["冬の日に 囲炉裏の火影 あたたかし","ふゆのひに いろりのほかげ あたたかし"]],
       msgs:["平穏で安定した年。土台を固めるのに向いている。",
@@ -309,7 +353,7 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
             "出入りは穏やか。見栄の出費に注意","平穏。いつもの距離感が心地よい",
             "変わりなし。それが一番","基礎固めに最適な時期",
             "計画を立てれば吉","探せば出る。整理整頓が鍵"] },
-    { name:"末吉", weight:15, cls:"",
+    { name:"末吉", title:"2027年は、種をまいて待つ年。", weight:15, cls:"",
       waka:[["雪の下 芽吹く力を 蓄えて","ゆきのした めぶくちからを たくわえて"],
             ["遠山に 霞たなびき 春近し","とおやまに かすみたなびき はるちかし"]],
       msgs:["出だしはゆっくり、終わりは上向き。諦めないで。",
@@ -318,7 +362,7 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
             "後半に上向く。前半は守りで","ゆっくり近づく。急かさないこと",
             "疲れを溜めないこと。休養が吉","結果は後からついてくる",
             "延期も吉。無理に行かない","出にくい。新しいものに替えても吉"] },
-    { name:"凶", weight:5, cls:"kyo",
+    { name:"凶", title:"2027年は、慎重にいけば大丈夫な年。", weight:5, cls:"kyo",
       waka:[["荒波に 舟は揺れども 岸近し","あらなみに ふねはゆれども きしちかし"],
             ["曇り空 やがて晴れ間も 見えてくる","くもりぞら やがてはれまも みえてくる"]],
       msgs:["慎重にいけば大丈夫。凶は「気をつけて」の合図。",
@@ -356,6 +400,7 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
   var slip = document.getElementById("slip");
   var btn = document.getElementById("btn-draw");
   var subActions = document.getElementById("sub-actions");
+  var nextTools = document.getElementById("next-tools");
   var countEl = document.getElementById("count");
   var confetti = document.getElementById("confetti");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -406,6 +451,7 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     var fortuneEl = document.getElementById("fortune");
     fortuneEl.textContent = f.name;
     fortuneEl.className = "fortune" + (f.cls ? " " + f.cls : "");
+    document.getElementById("fortune-title").textContent = f.title;
     document.getElementById("waka").textContent = waka[0];
     document.getElementById("waka-yomi").textContent = waka[1];
     document.getElementById("fortune-msg").textContent = current.msg;
@@ -424,14 +470,16 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     boxArea.style.display = "none";
     slip.classList.remove("show"); void slip.offsetWidth; slip.classList.add("show");
     subActions.classList.add("show");
+    nextTools.classList.add("show");
     document.getElementById("ad-start").hidden = true;
     document.getElementById("ad-result").hidden = false;
     btn.textContent = "もう一度引く";
     ritual.textContent = f.name === "凶" ? "凶は木に結んで、引き直して大丈夫" : "良い一年になりますように";
-    countEl.textContent = draws + "回引いて、大吉は" + daikiCount + "回";
+    countEl.innerHTML = "<b>" + draws + "回</b>引いて、大吉は<b>" + daikiCount + "回</b>（" +
+      Math.round(daikiCount / draws * 100) + "%）";
     if (f.name === "大吉" && !reduced) makeConfetti();
 
-    var text = "2027年の運勢は『" + f.name + "』でした！\n" + current.msg +
+    var text = "2027年の運勢は『" + f.name + "』でした！\n" + f.title + "\n" + current.msg +
       "\n幸運の色は" + color[0] + "。\n#2027おみくじガチャ";
     document.getElementById("btn-share").href =
       "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) +
@@ -443,6 +491,7 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     busy = true; btn.disabled = true;
     slip.classList.remove("show");
     subActions.classList.remove("show");
+    nextTools.classList.remove("show");
     boxArea.style.display = "";
     ritual.textContent = "鈴を鳴らして、手を合わせて…";
     if (!reduced) ringBell();
@@ -475,23 +524,25 @@ h1{font-family:var(--font-serif);font-size:34px;font-weight:700;letter-spacing:.
     x.fillStyle = current.fortune.name === "大吉" ? "#BC3B2A" : "#2E2118";
     x.font = "bold 230px " + serif;
     x.fillText(current.fortune.name, 450, 400);
-    x.strokeStyle = "#DCC9A8"; x.beginPath(); x.moveTo(110,460); x.lineTo(790,460); x.stroke();
+    x.fillStyle = "#9C2B1E"; x.font = "bold 38px " + serif;
+    x.fillText(current.fortune.title, 450, 462);
+    x.strokeStyle = "#DCC9A8"; x.beginPath(); x.moveTo(110,492); x.lineTo(790,492); x.stroke();
     x.fillStyle = "#2E2118"; x.font = "40px " + serif;
-    x.fillText(current.waka[0], 450, 540);
+    x.fillText(current.waka[0], 450, 562);
     x.fillStyle = "#7A6A58"; x.font = "28px " + serif;
-    x.fillText(current.waka[1], 450, 592);
-    x.strokeStyle = "#DCC9A8"; x.beginPath(); x.moveTo(110,632); x.lineTo(790,632); x.stroke();
+    x.fillText(current.waka[1], 450, 612);
+    x.strokeStyle = "#DCC9A8"; x.beginPath(); x.moveTo(110,650); x.lineTo(790,650); x.stroke();
     x.fillStyle = "#2E2118"; x.font = "36px " + serif;
-    wrapText(x, current.msg, 450, 700, 660, 58);
+    wrapText(x, current.msg, 450, 716, 660, 58);
     x.textAlign = "left";
-    var y = 850;
+    var y = 862;
     CAT_NAMES.forEach(function(name, i){
       x.fillStyle = "#9C2B1E"; x.font = "bold 32px " + serif;
       x.fillText(name, 110, y);
       x.fillStyle = "#2E2118"; x.font = "30px sans-serif";
       x.fillText(current.fortune.cats[i], 230, y);
-      x.strokeStyle = "#EFE3C8"; x.beginPath(); x.moveTo(110,y+22); x.lineTo(790,y+22); x.stroke();
-      y += 72;
+      x.strokeStyle = "#EFE3C8"; x.beginPath(); x.moveTo(110,y+20); x.lineTo(790,y+20); x.stroke();
+      y += 68;
     });
     x.textAlign = "center"; x.fillStyle = "#7A6A58"; x.font = "32px sans-serif";
     x.fillText("幸運の色：" + current.color[0] + "　幸運の品：" + current.item, 450, y + 30);
